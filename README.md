@@ -1,6 +1,6 @@
 # PlaceRank
 
-**芯片布局的“成绩管理范式”**：把已发表论文的方法和我们自己的实验，放进同一套可查询、可排序、可设基线的排行榜。
+[在线演示](https://dark-but-spark.github.io/placerank/) · **芯片布局的“成绩管理范式”**：把已发表论文的方法和我们自己的实验，放进同一套可查询、可排序、可设基线的排行榜。
 
 - **给 AI 用**：`placerank` 命令行 + skill，增删改查都是稳定接口（JSON 可机读）。
 - **给人看**：本地网页，按电路一张榜，点开看思路、消融、逐 seed、出处。
@@ -29,6 +29,8 @@ placerank show "20261128_opening_strategies"
 | `baseline` | 看/设/重置每个电路的基线 |
 | `note` | 写批次或臂的注释（覆盖层，不改归档） |
 | `papers` | 公开论文库：`list` / `check` / `collect`（幂等 + 冲突报错） |
+| `site` | 导出**只含论文数据**的静态站点（GitHub Pages 用） |
+| `metric` / `bench` | 指标、基准电路注册表（加维度/加电路不改代码） |
 | `build` / `check` / `state` / `serve` | 重建、体检、看状态、起站点 |
 
 skill：`skills/placerank-add-data/SKILL.md`（已装到 `~/.pi/agent/skills/`），
@@ -36,10 +38,26 @@ skill：`skills/placerank-add-data/SKILL.md`（已装到 `~/.pi/agent/skills/`�
 
 ---
 
+## 公开站点（GitHub Pages）
+
+<https://dark-but-spark.github.io/placerank/> —— 只含**已发表论文**的数据：
+
+```bash
+placerank site --out dist        # 生成静态站点（public_only，无内部 run）
+python -m http.server -d dist 8781
+```
+
+原则：公开页面上只允许出现论文数据。`site` 会把 bundle 降级为
+`public_only=true`：只保留 `source=paper` 的臂与实验，基线只取论文里的 DREAMPlace 值，
+内部 run、注释、基线、逐 seed 全部不导出。GitHub Actions（`.github/workflows/pages.yml`）
+在 push 到 `main` 时自动构建并部署，构建后还会断言“没有任何非 paper 臂”。
+
+---
+
 ## 数据边界（关键）
 
 ```
-data/paper_results/   公开：论文表格 + 思路 + 单位归一化 + 表号复核（可用 PLACERANK_PAPERS 指路）
+data/public/          公开：论文表格 + 思路 + 单位归一化 + 表号复核（随仓库发布）
 data/registry.json    公开：指标/基准电路注册表（加维度/加电路只改这里）
 data/batches/*        私有：离线 per_seed CSV（gitignore，只留 README）
 data/additions/*.json 私有：手写数字（gitignore，保留 example.json）
