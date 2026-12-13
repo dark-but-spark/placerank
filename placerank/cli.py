@@ -23,8 +23,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
+from pathlib import Path
 from types import SimpleNamespace
 
 from . import __version__
@@ -229,6 +231,79 @@ def cmd_state(args) -> int:
     print(f"notes     {n_exp} 个批次 / {n_arm} 条臂 有覆盖")
     data_files = sorted(p.name for p in DATA.glob("*.json")) if DATA.exists() else []
     print(f"data/     {', '.join(data_files) or '(空)'}")
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+# 静态站点（GitHub Pages）：只导出公开论文数据
+# --------------------------------------------------------------------------- #
+def public_payload(payload: dict) -> dict:
+    """只保留论文臂/论文实验，并清掉内部基线数值——用于公开部署。"""
+    paper_metrics = {m["id"] for m in payload["registry"]["metrics"]
+                     if "paper" in (m.get("kinds") or [])}
+    arms = [a for a in payload["arms"] if a["source"] == "paper"]
+    exps = [e for e in payload["experiments"] if e["source"] == "paper"]
+    dream = {}
+    for a in arms:
+        if a["key"] == "DREAMPlace":
+            dream.setdefault(a["bench"], a.get("best") or {})
+    benches = []
+    for b in payload["benchmarks"]:
+        if not any(a["bench"] == b["id"] for a in arms):
+            continue
+        nb = json.loads(json.dumps(b, ensure_ascii=False))
+        base = nb.get("baseline") or {}
+        nb["baseline"] = {
+            "arm_id": None,
+            "label": base.get("paper_label") or "文献基线（DREAMPlace）",
+            "source": "data/public",
+            "user_set": False,
+            # 只用论文自己报告的 DREAMPlace 数值，避免把内部基线的 tns/wns 带出去
+            "best": {k: v for k, v in (dream.get(b["id"]) or {}).items()
+                     if k in paper_metrics and v is not None},
+            "final": {},
+            "paper_label": base.get("paper_label"),
+        }
+        nb["noise_sd"] = None
+        nb["note"] = ""
+        benches.append(nb)
+    out = dict(payload)
+    out.update({
+        "arms": arms,
+        "experiments": exps,
+        "benchmarks": benches,
+        "ledger_entries": [],
+        "public_only": True,
+        "stats": {"experiments": len(exps), "arms": len(arms), "records_arms": 0,
+                  "ledger_arms": 0, "manual_arms": 0, "seeds": 0},
+    })
+    return out
+
+
+def cmd_site(args) -> int:
+    payload = public_payload(_payload())
+    out = Path(args.out)
+    if not out.is_absolute():
+        out = Path.cwd() / out
+    if out.exists() and args.clean:
+        shutil.rmtree(out)
+    out.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(WEB, out, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("data"))
+    (out / "data").mkdir(exist_ok=True)
+    (out / "data" / "site-data.js").write_text(
+        "window.__PLACERANK_DATA__ = "
+        + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";" + chr(10),
+        encoding="utf-8")
+    (out / "data" / "site-data.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / ".nojekyll").write_text("", encoding="utf-8")
+    st = payload["stats"]
+    pub = payload.get("papers") or {}
+    print(f"✓ 静态站点 -> {out}")
+    print(f"  文献臂 {st['arms']} 条 · 论文 {len(pub.get('papers') or [])} 篇 · "
+          f"{len(payload['benchmarks'])} 个设计")
+    print("  只含公开论文数据；内部 run / 注释 / 基线未导出")
     return 0
 
 
@@ -506,6 +581,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("action", nargs="?", default="list",
                    choices=["list", "check", "collect"])
     p.set_defaults(func=cmd_papers)
+
+    p = sub.add_parser("site", help="导出静态站点（GitHub Pages，只含论文数据）")
+    p.add_argument("--out", default="dist")
+    p.add_argument("--clean", action="store_true", help="先删掉输出目录")
+    p.set_defaults(func=cmd_site)
 
     p = sub.add_parser("metric", help="指标注册表：--list / --add / --remove")
     p.add_argument("--list", action="store_true")

@@ -1,0 +1,216 @@
+{
+ "paper": {
+  "id": "ppaplace2026",
+  "title": "PPAPlace: PPA-aware Placement",
+  "venue": "ICCAD 2026",
+  "year": 2026,
+  "citation": "Ruogu Chen and Jie Han, PPAPlace, ICCAD 2026",
+  "note": "只在 superblue16/18 上给了最终时序；基线数字来自 LaMPlace 论文。",
+  "baseline_method": "DREAMPlace"
+ },
+ "extraction": {
+  "tool": "pdftotext -layout (人工核对)",
+  "table": "Table 5 (Final timing on Superblue16/18)",
+  "page": null,
+  "date": "2026-12-10",
+  "verified": "与原文 Table 5 逐格核对（2 设计 × 5 方法 × 2 指标 = 20 格）"
+ },
+ "metrics": [
+  {
+   "id": "WNS",
+   "label": "worst negative slack",
+   "unit": "1e3 ps",
+   "direction": "max",
+   "source": "OpenTimer / OpenROAD STA"
+  },
+  {
+   "id": "TNS",
+   "label": "total negative slack",
+   "unit": "1e5 ps",
+   "direction": "max",
+   "source": "OpenTimer / OpenROAD STA"
+  }
+ ],
+ "benchmarks": [
+  {
+   "id": "superblue16",
+   "family": "ICCAD 2015",
+   "label": "superblue16"
+  },
+  {
+   "id": "superblue18",
+   "family": "ICCAD 2015",
+   "label": "superblue18"
+  }
+ ],
+ "results": [
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue16",
+   "metric": "WNS",
+   "value": -107.05,
+   "unit": "1e3 ps"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue16",
+   "metric": "TNS",
+   "value": -1526.1,
+   "unit": "1e5 ps"
+  },
+  {
+   "method": "WireMask-EA",
+   "benchmark": "superblue16",
+   "metric": "WNS",
+   "value": -635.89,
+   "unit": "1e3 ps"
+  },
+  {
+   "method": "WireMask-EA",
+   "benchmark": "superblue16",
+   "metric": "TNS",
+   "value": -18343.3,
+   "unit": "1e5 ps"
+  },
+  {
+   "method": "ChiPFormer",
+   "benchmark": "superblue16",
+   "metric": "WNS",
+   "value": -322.05,
+   "unit": "1e3 ps"
+  },
+  {
+   "method": "ChiPFormer",
+   "benchmark": "superblue16",
+   "metric": "TNS",
+   "value": -15426.07,
+   "unit": "1e5 ps"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue16",
+   "metric": "WNS",
+   "value": -36.87,
+   "unit": "1e3 ps"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue16",
+   "metric": "TNS",
+   "value": -1514.73,
+   "unit": "1e5 ps"
+  },
+  {
+   "method": "PPAPlace zero-shot",
+   "benchmark": "superblue16",
+   "metric": "WNS",
+   "value": -68.5,
+   "unit": "1e3 ps"
+  },
+  {
+   "method": "PPAPlace zero-shot",
+   "benchmark": "superblue16",
+   "metric": "TNS",
+   "value": -1380.5,
+   "unit": "1e5 ps"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue18",
+   "metric": "WNS",
+   "value": -88.11,
+   "unit": "1e3 ps"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue18",
+   "metric": "TNS",
+   "value": -751.27,
+   "unit": "1e5 ps"
+  },
+  {
+   "method": "WireMask-EA",
+   "benchmark": "superblue18",
+   "metric": "WNS",
+   "value": -78.25,
+   "unit": "1e3 ps"
+  },
+  {
+   "method": "WireMask-EA",
+   "benchmark": "superblue18",
+   "metric": "TNS",
+   "value": -406.01,
+   "unit": "1e5 ps"
+  },
+  {
+   "method": "ChiPFormer",
+   "benchmark": "superblue18",
+   "metric": "WNS",
+   "value": -80.57,
+   "unit": "1e3 ps"
+  },
+  {
+   "method": "ChiPFormer",
+   "benchmark": "superblue18",
+   "metric": "TNS",
+   "value": -378.9,
+   "unit": "1e5 ps"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue18",
+   "metric": "WNS",
+   "value": -66.93,
+   "unit": "1e3 ps"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue18",
+   "metric": "TNS",
+   "value": -426.91,
+   "unit": "1e5 ps"
+  },
+  {
+   "method": "PPAPlace zero-shot",
+   "benchmark": "superblue18",
+   "metric": "WNS",
+   "value": -73.4,
+   "unit": "1e3 ps"
+  },
+  {
+   "method": "PPAPlace zero-shot",
+   "benchmark": "superblue18",
+   "metric": "TNS",
+   "value": -440.5,
+   "unit": "1e5 ps"
+  }
+ ],
+ "ranks": [],
+ "methods": [
+  {
+   "name": "DREAMPlace",
+   "idea": "解析式布局 + 精确密度场（GPU 加速的解析求解器）",
+   "idea_source": "EXPlace §1/§2：analytic method"
+  },
+  {
+   "name": "WireMask-EA",
+   "idea": "进化算法（EA）+ wire-mask 表示",
+   "idea_source": "PPAPlace Table 5 基线列表"
+  },
+  {
+   "name": "ChiPFormer",
+   "idea": null,
+   "idea_source": "未从原文核实"
+  },
+  {
+   "name": "LaMPlace",
+   "idea": "基于 BBO（黑盒优化）的布局器",
+   "idea_source": "EXPlace §2：BBO-based LaMPlace"
+  },
+  {
+   "name": "PPAPlace zero-shot",
+   "idea": "直接预测并优化 PPA 代理（WNS/TNS），非 RL、非解析",
+   "idea_source": "PPAPlace 原文"
+  }
+ ]
+}

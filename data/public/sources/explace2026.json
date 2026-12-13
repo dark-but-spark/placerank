@@ -1,0 +1,1966 @@
+{
+ "paper": {
+  "id": "explace2026",
+  "title": "EXPlace: Expert-Level Placement via Reinforcement Learning",
+  "venue": "ICLR 2026",
+  "year": 2026,
+  "url": "https://openreview.net/",
+  "citation": "Chen et al., EXPlace, ICLR 2026",
+  "note": "本项目所扩展的原始框架；fixed + step 权重配置即 EXPlace 原论文设定。",
+  "baseline_method": "DREAMPlace"
+ },
+ "extraction": {
+  "tool": "pdftotext -table (xpdf 4.06)",
+  "table": "Table 2 (ICCAD 2015 Contest Benchmark)",
+  "page": 8,
+  "date": "2026-12-10",
+  "verified": "spot-check: superblue18 rWL = DREAMPlace 53.3, EXPlace 55.8; avg rank column included"
+ },
+ "metrics": [
+  {
+   "id": "rWL",
+   "label": "routed wirelength",
+   "unit": "m",
+   "direction": "min",
+   "source": "OpenROAD global router（routed wirelength）"
+  },
+  {
+   "id": "rOverflowH",
+   "label": "horizontal routing overflow",
+   "unit": "%",
+   "direction": "min",
+   "source": "OpenROAD global router"
+  },
+  {
+   "id": "rOverflowV",
+   "label": "vertical routing overflow",
+   "unit": "%",
+   "direction": "min",
+   "source": "OpenROAD global router"
+  },
+  {
+   "id": "NVP",
+   "label": "number of violated pins",
+   "unit": "1e3",
+   "direction": "min",
+   "source": "OpenROAD global router"
+  },
+  {
+   "id": "WNS",
+   "label": "worst negative slack",
+   "unit": "ns",
+   "direction": "max",
+   "source": "OpenTimer / OpenROAD STA"
+  },
+  {
+   "id": "TNS",
+   "label": "total negative slack",
+   "unit": "1e4 ns",
+   "direction": "max",
+   "source": "OpenTimer / OpenROAD STA"
+  }
+ ],
+ "benchmarks": [
+  {
+   "id": "superblue1",
+   "family": "ICCAD 2015",
+   "label": "superblue1"
+  },
+  {
+   "id": "superblue3",
+   "family": "ICCAD 2015",
+   "label": "superblue3"
+  },
+  {
+   "id": "superblue4",
+   "family": "ICCAD 2015",
+   "label": "superblue4"
+  },
+  {
+   "id": "superblue5",
+   "family": "ICCAD 2015",
+   "label": "superblue5"
+  },
+  {
+   "id": "superblue7",
+   "family": "ICCAD 2015",
+   "label": "superblue7"
+  },
+  {
+   "id": "superblue10",
+   "family": "ICCAD 2015",
+   "label": "superblue10"
+  },
+  {
+   "id": "superblue16",
+   "family": "ICCAD 2015",
+   "label": "superblue16"
+  },
+  {
+   "id": "superblue18",
+   "family": "ICCAD 2015",
+   "label": "superblue18"
+  }
+ ],
+ "results": [
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue1",
+   "metric": "rWL",
+   "value": 159.0,
+   "unit": "m"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue3",
+   "metric": "rWL",
+   "value": 199.0,
+   "unit": "m"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue4",
+   "metric": "rWL",
+   "value": 140.0,
+   "unit": "m"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue5",
+   "metric": "rWL",
+   "value": 167.0,
+   "unit": "m"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue7",
+   "metric": "rWL",
+   "value": 220.0,
+   "unit": "m"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue10",
+   "metric": "rWL",
+   "value": 244.0,
+   "unit": "m"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue16",
+   "metric": "rWL",
+   "value": 136.0,
+   "unit": "m"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue18",
+   "metric": "rWL",
+   "value": 53.3,
+   "unit": "m"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue1",
+   "metric": "rWL",
+   "value": 121.0,
+   "unit": "m"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue3",
+   "metric": "rWL",
+   "value": 149.0,
+   "unit": "m"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue4",
+   "metric": "rWL",
+   "value": 87.3,
+   "unit": "m"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue5",
+   "metric": "rWL",
+   "value": 142.0,
+   "unit": "m"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue7",
+   "metric": "rWL",
+   "value": 186.0,
+   "unit": "m"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue10",
+   "metric": "rWL",
+   "value": 225.0,
+   "unit": "m"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue16",
+   "metric": "rWL",
+   "value": 102.0,
+   "unit": "m"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue18",
+   "metric": "rWL",
+   "value": 58.5,
+   "unit": "m"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue1",
+   "metric": "rWL",
+   "value": 139.0,
+   "unit": "m"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue3",
+   "metric": "rWL",
+   "value": 175.0,
+   "unit": "m"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue4",
+   "metric": "rWL",
+   "value": 105.0,
+   "unit": "m"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue5",
+   "metric": "rWL",
+   "value": 172.0,
+   "unit": "m"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue7",
+   "metric": "rWL",
+   "value": 214.0,
+   "unit": "m"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue10",
+   "metric": "rWL",
+   "value": 212.0,
+   "unit": "m"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue16",
+   "metric": "rWL",
+   "value": 115.0,
+   "unit": "m"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue18",
+   "metric": "rWL",
+   "value": 63.8,
+   "unit": "m"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue1",
+   "metric": "rWL",
+   "value": 117.0,
+   "unit": "m"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue3",
+   "metric": "rWL",
+   "value": 103.1,
+   "unit": "m"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue4",
+   "metric": "rWL",
+   "value": 95.3,
+   "unit": "m"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue5",
+   "metric": "rWL",
+   "value": 131.0,
+   "unit": "m"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue7",
+   "metric": "rWL",
+   "value": 189.0,
+   "unit": "m"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue10",
+   "metric": "rWL",
+   "value": 210.0,
+   "unit": "m"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue16",
+   "metric": "rWL",
+   "value": 100.0,
+   "unit": "m"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue18",
+   "metric": "rWL",
+   "value": 58.3,
+   "unit": "m"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue1",
+   "metric": "rWL",
+   "value": 108.0,
+   "unit": "m"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue3",
+   "metric": "rWL",
+   "value": 134.0,
+   "unit": "m"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue4",
+   "metric": "rWL",
+   "value": 77.5,
+   "unit": "m"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue5",
+   "metric": "rWL",
+   "value": 138.0,
+   "unit": "m"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue7",
+   "metric": "rWL",
+   "value": 171.0,
+   "unit": "m"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue10",
+   "metric": "rWL",
+   "value": 195.0,
+   "unit": "m"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue16",
+   "metric": "rWL",
+   "value": 90.2,
+   "unit": "m"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue18",
+   "metric": "rWL",
+   "value": 55.8,
+   "unit": "m"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue1",
+   "metric": "rOverflowH",
+   "value": 16.93,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue3",
+   "metric": "rOverflowH",
+   "value": 15.05,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue4",
+   "metric": "rOverflowH",
+   "value": 18.74,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue5",
+   "metric": "rOverflowH",
+   "value": 5.67,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue7",
+   "metric": "rOverflowH",
+   "value": 6.93,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue10",
+   "metric": "rOverflowH",
+   "value": 3.83,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue16",
+   "metric": "rOverflowH",
+   "value": 16.37,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue18",
+   "metric": "rOverflowH",
+   "value": 0.19,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue1",
+   "metric": "rOverflowH",
+   "value": 0.07,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue3",
+   "metric": "rOverflowH",
+   "value": 0.37,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue4",
+   "metric": "rOverflowH",
+   "value": 0.39,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue5",
+   "metric": "rOverflowH",
+   "value": 0.11,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue7",
+   "metric": "rOverflowH",
+   "value": 0.2,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue10",
+   "metric": "rOverflowH",
+   "value": 0.18,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue16",
+   "metric": "rOverflowH",
+   "value": 0.36,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue18",
+   "metric": "rOverflowH",
+   "value": 0.2,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue1",
+   "metric": "rOverflowH",
+   "value": 4.61,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue3",
+   "metric": "rOverflowH",
+   "value": 8.91,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue4",
+   "metric": "rOverflowH",
+   "value": 12.0,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue5",
+   "metric": "rOverflowH",
+   "value": 2.74,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue7",
+   "metric": "rOverflowH",
+   "value": 2.41,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue10",
+   "metric": "rOverflowH",
+   "value": 0.64,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue16",
+   "metric": "rOverflowH",
+   "value": 8.82,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue18",
+   "metric": "rOverflowH",
+   "value": 0.7,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue1",
+   "metric": "rOverflowH",
+   "value": 0.19,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue3",
+   "metric": "rOverflowH",
+   "value": 0.02,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue4",
+   "metric": "rOverflowH",
+   "value": 1.5,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue5",
+   "metric": "rOverflowH",
+   "value": 0.99,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue7",
+   "metric": "rOverflowH",
+   "value": 0.16,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue10",
+   "metric": "rOverflowH",
+   "value": 0.06,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue16",
+   "metric": "rOverflowH",
+   "value": 0.94,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue18",
+   "metric": "rOverflowH",
+   "value": 0.19,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue1",
+   "metric": "rOverflowH",
+   "value": 0.15,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue3",
+   "metric": "rOverflowH",
+   "value": 1.24,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue4",
+   "metric": "rOverflowH",
+   "value": 0.27,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue5",
+   "metric": "rOverflowH",
+   "value": 0.3,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue7",
+   "metric": "rOverflowH",
+   "value": 0.01,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue10",
+   "metric": "rOverflowH",
+   "value": 0.13,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue16",
+   "metric": "rOverflowH",
+   "value": 0.36,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue18",
+   "metric": "rOverflowH",
+   "value": 0.41,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue1",
+   "metric": "rOverflowV",
+   "value": 4.72,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue3",
+   "metric": "rOverflowV",
+   "value": 7.4,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue4",
+   "metric": "rOverflowV",
+   "value": 11.6,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue5",
+   "metric": "rOverflowV",
+   "value": 2.18,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue7",
+   "metric": "rOverflowV",
+   "value": 5.24,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue10",
+   "metric": "rOverflowV",
+   "value": 2.1,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue16",
+   "metric": "rOverflowV",
+   "value": 1.93,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue18",
+   "metric": "rOverflowV",
+   "value": 0.02,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue1",
+   "metric": "rOverflowV",
+   "value": 0.02,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue3",
+   "metric": "rOverflowV",
+   "value": 0.05,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue4",
+   "metric": "rOverflowV",
+   "value": 0.07,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue5",
+   "metric": "rOverflowV",
+   "value": 0.12,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue7",
+   "metric": "rOverflowV",
+   "value": 0.03,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue10",
+   "metric": "rOverflowV",
+   "value": 0.09,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue16",
+   "metric": "rOverflowV",
+   "value": 0.06,
+   "unit": "%"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue18",
+   "metric": "rOverflowV",
+   "value": 0.01,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue1",
+   "metric": "rOverflowV",
+   "value": 0.39,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue3",
+   "metric": "rOverflowV",
+   "value": 0.66,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue4",
+   "metric": "rOverflowV",
+   "value": 0.52,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue5",
+   "metric": "rOverflowV",
+   "value": 0.18,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue7",
+   "metric": "rOverflowV",
+   "value": 0.56,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue10",
+   "metric": "rOverflowV",
+   "value": 0.05,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue16",
+   "metric": "rOverflowV",
+   "value": 0.16,
+   "unit": "%"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue18",
+   "metric": "rOverflowV",
+   "value": 0.14,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue1",
+   "metric": "rOverflowV",
+   "value": 0.07,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue3",
+   "metric": "rOverflowV",
+   "value": 0.01,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue4",
+   "metric": "rOverflowV",
+   "value": 0.1,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue5",
+   "metric": "rOverflowV",
+   "value": 0.15,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue7",
+   "metric": "rOverflowV",
+   "value": 0.04,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue10",
+   "metric": "rOverflowV",
+   "value": 0.03,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue16",
+   "metric": "rOverflowV",
+   "value": 0.04,
+   "unit": "%"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue18",
+   "metric": "rOverflowV",
+   "value": 0.02,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue1",
+   "metric": "rOverflowV",
+   "value": 0.02,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue3",
+   "metric": "rOverflowV",
+   "value": 0.1,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue4",
+   "metric": "rOverflowV",
+   "value": 0.05,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue5",
+   "metric": "rOverflowV",
+   "value": 0.02,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue7",
+   "metric": "rOverflowV",
+   "value": 0.01,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue10",
+   "metric": "rOverflowV",
+   "value": 0.12,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue16",
+   "metric": "rOverflowV",
+   "value": 0.07,
+   "unit": "%"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue18",
+   "metric": "rOverflowV",
+   "value": 0.02,
+   "unit": "%"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue1",
+   "metric": "NVP",
+   "value": 30.0,
+   "unit": "1e3"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue3",
+   "metric": "NVP",
+   "value": 19.8,
+   "unit": "1e3"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue4",
+   "metric": "NVP",
+   "value": 26.9,
+   "unit": "1e3"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue5",
+   "metric": "NVP",
+   "value": 20.5,
+   "unit": "1e3"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue7",
+   "metric": "NVP",
+   "value": 38.1,
+   "unit": "1e3"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue10",
+   "metric": "NVP",
+   "value": 24.5,
+   "unit": "1e3"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue16",
+   "metric": "NVP",
+   "value": 37.5,
+   "unit": "1e3"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue18",
+   "metric": "NVP",
+   "value": 5.02,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue1",
+   "metric": "NVP",
+   "value": 12.5,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue3",
+   "metric": "NVP",
+   "value": 12.0,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue4",
+   "metric": "NVP",
+   "value": 9.94,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue5",
+   "metric": "NVP",
+   "value": 13.2,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue7",
+   "metric": "NVP",
+   "value": 19.3,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue10",
+   "metric": "NVP",
+   "value": 16.3,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue16",
+   "metric": "NVP",
+   "value": 17.4,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue18",
+   "metric": "NVP",
+   "value": 5.33,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue1",
+   "metric": "NVP",
+   "value": 27.3,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue3",
+   "metric": "NVP",
+   "value": 19.9,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue4",
+   "metric": "NVP",
+   "value": 17.9,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue5",
+   "metric": "NVP",
+   "value": 20.1,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue7",
+   "metric": "NVP",
+   "value": 37.1,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue10",
+   "metric": "NVP",
+   "value": 19.2,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue16",
+   "metric": "NVP",
+   "value": 25.4,
+   "unit": "1e3"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue18",
+   "metric": "NVP",
+   "value": 29.6,
+   "unit": "1e3"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue1",
+   "metric": "NVP",
+   "value": 14.3,
+   "unit": "1e3"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue3",
+   "metric": "NVP",
+   "value": 4.24,
+   "unit": "1e3"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue4",
+   "metric": "NVP",
+   "value": 13.6,
+   "unit": "1e3"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue5",
+   "metric": "NVP",
+   "value": 18.1,
+   "unit": "1e3"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue7",
+   "metric": "NVP",
+   "value": 18.1,
+   "unit": "1e3"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue10",
+   "metric": "NVP",
+   "value": 16.7,
+   "unit": "1e3"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue16",
+   "metric": "NVP",
+   "value": 18.0,
+   "unit": "1e3"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue18",
+   "metric": "NVP",
+   "value": 7.48,
+   "unit": "1e3"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue1",
+   "metric": "NVP",
+   "value": 13.2,
+   "unit": "1e3"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue3",
+   "metric": "NVP",
+   "value": 9.86,
+   "unit": "1e3"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue4",
+   "metric": "NVP",
+   "value": 8.77,
+   "unit": "1e3"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue5",
+   "metric": "NVP",
+   "value": 12.4,
+   "unit": "1e3"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue7",
+   "metric": "NVP",
+   "value": 13.9,
+   "unit": "1e3"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue10",
+   "metric": "NVP",
+   "value": 15.3,
+   "unit": "1e3"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue16",
+   "metric": "NVP",
+   "value": 16.5,
+   "unit": "1e3"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue18",
+   "metric": "NVP",
+   "value": 4.67,
+   "unit": "1e3"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue1",
+   "metric": "WNS",
+   "value": -111.0,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue3",
+   "metric": "WNS",
+   "value": -108.0,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue4",
+   "metric": "WNS",
+   "value": -106.0,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue5",
+   "metric": "WNS",
+   "value": -71.7,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue7",
+   "metric": "WNS",
+   "value": -59.6,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue10",
+   "metric": "WNS",
+   "value": -240.0,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue16",
+   "metric": "WNS",
+   "value": -65.5,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue18",
+   "metric": "WNS",
+   "value": -30.3,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue1",
+   "metric": "WNS",
+   "value": -66.4,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue3",
+   "metric": "WNS",
+   "value": -135.0,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue4",
+   "metric": "WNS",
+   "value": -63.0,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue5",
+   "metric": "WNS",
+   "value": -127.0,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue7",
+   "metric": "WNS",
+   "value": -70.4,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue10",
+   "metric": "WNS",
+   "value": -67.3,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue16",
+   "metric": "WNS",
+   "value": -42.9,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue18",
+   "metric": "WNS",
+   "value": -32.5,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue1",
+   "metric": "WNS",
+   "value": -77.4,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue3",
+   "metric": "WNS",
+   "value": -102.0,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue4",
+   "metric": "WNS",
+   "value": -71.9,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue5",
+   "metric": "WNS",
+   "value": -169.0,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue7",
+   "metric": "WNS",
+   "value": -93.0,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue10",
+   "metric": "WNS",
+   "value": -67.8,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue16",
+   "metric": "WNS",
+   "value": -50.2,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue18",
+   "metric": "WNS",
+   "value": -35.3,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue1",
+   "metric": "WNS",
+   "value": -47.2,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue3",
+   "metric": "WNS",
+   "value": -76.2,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue4",
+   "metric": "WNS",
+   "value": -46.6,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue5",
+   "metric": "WNS",
+   "value": -117.0,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue7",
+   "metric": "WNS",
+   "value": -59.8,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue10",
+   "metric": "WNS",
+   "value": -69.9,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue16",
+   "metric": "WNS",
+   "value": -37.2,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue18",
+   "metric": "WNS",
+   "value": -29.6,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue1",
+   "metric": "WNS",
+   "value": -58.6,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue3",
+   "metric": "WNS",
+   "value": -82.3,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue4",
+   "metric": "WNS",
+   "value": -34.1,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue5",
+   "metric": "WNS",
+   "value": -111.0,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue7",
+   "metric": "WNS",
+   "value": -41.8,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue10",
+   "metric": "WNS",
+   "value": -71.6,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue16",
+   "metric": "WNS",
+   "value": -21.4,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue18",
+   "metric": "WNS",
+   "value": -25.3,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue1",
+   "metric": "TNS",
+   "value": -37.3,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue3",
+   "metric": "TNS",
+   "value": -25.1,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue4",
+   "metric": "TNS",
+   "value": -21.8,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue5",
+   "metric": "TNS",
+   "value": -17.4,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue7",
+   "metric": "TNS",
+   "value": -13.7,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue10",
+   "metric": "TNS",
+   "value": -41.0,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue16",
+   "metric": "TNS",
+   "value": -21.0,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue18",
+   "metric": "TNS",
+   "value": -1.78,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue1",
+   "metric": "TNS",
+   "value": -12.3,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue3",
+   "metric": "TNS",
+   "value": -17.4,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue4",
+   "metric": "TNS",
+   "value": -11.5,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue5",
+   "metric": "TNS",
+   "value": -11.6,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue7",
+   "metric": "TNS",
+   "value": -18.1,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue10",
+   "metric": "TNS",
+   "value": -28.1,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue16",
+   "metric": "TNS",
+   "value": -14.7,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "superblue18",
+   "metric": "TNS",
+   "value": -1.95,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue1",
+   "metric": "TNS",
+   "value": -31.5,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue3",
+   "metric": "TNS",
+   "value": -22.7,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue4",
+   "metric": "TNS",
+   "value": -16.9,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue5",
+   "metric": "TNS",
+   "value": -22.1,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue7",
+   "metric": "TNS",
+   "value": -24.4,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue10",
+   "metric": "TNS",
+   "value": -35.2,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue16",
+   "metric": "TNS",
+   "value": -25.5,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue18",
+   "metric": "TNS",
+   "value": -10.4,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue1",
+   "metric": "TNS",
+   "value": -12.9,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue3",
+   "metric": "TNS",
+   "value": -3.49,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue4",
+   "metric": "TNS",
+   "value": -10.7,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue5",
+   "metric": "TNS",
+   "value": -10.8,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue7",
+   "metric": "TNS",
+   "value": -12.0,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue10",
+   "metric": "TNS",
+   "value": -33.0,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue16",
+   "metric": "TNS",
+   "value": -15.3,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue18",
+   "metric": "TNS",
+   "value": -3.6,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue1",
+   "metric": "TNS",
+   "value": -8.63,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue3",
+   "metric": "TNS",
+   "value": -7.8,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue4",
+   "metric": "TNS",
+   "value": -6.65,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue5",
+   "metric": "TNS",
+   "value": -8.96,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue7",
+   "metric": "TNS",
+   "value": -9.13,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue10",
+   "metric": "TNS",
+   "value": -20.9,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue16",
+   "metric": "TNS",
+   "value": -5.29,
+   "unit": "1e4 ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "superblue18",
+   "metric": "TNS",
+   "value": -1.32,
+   "unit": "1e4 ns"
+  }
+ ],
+ "ranks": [
+  {
+   "method": "DREAMPlace",
+   "metric": "rWL",
+   "value": 4.38
+  },
+  {
+   "method": "MaskRegulate",
+   "metric": "rWL",
+   "value": 3.0
+  },
+  {
+   "method": "MaskPlace",
+   "metric": "rWL",
+   "value": 4.12
+  },
+  {
+   "method": "LaMPlace",
+   "metric": "rWL",
+   "value": 2.12
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "metric": "rWL",
+   "value": 1.38
+  },
+  {
+   "method": "DREAMPlace",
+   "metric": "rOverflowH",
+   "value": 4.5
+  },
+  {
+   "method": "MaskRegulate",
+   "metric": "rOverflowH",
+   "value": 2.0
+  },
+  {
+   "method": "MaskPlace",
+   "metric": "rOverflowH",
+   "value": 4.12
+  },
+  {
+   "method": "LaMPlace",
+   "metric": "rOverflowH",
+   "value": 2.12
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "metric": "rOverflowH",
+   "value": 2.0
+  },
+  {
+   "method": "DREAMPlace",
+   "metric": "rOverflowV",
+   "value": 4.62
+  },
+  {
+   "method": "MaskRegulate",
+   "metric": "rOverflowV",
+   "value": 1.88
+  },
+  {
+   "method": "MaskPlace",
+   "metric": "rOverflowV",
+   "value": 3.88
+  },
+  {
+   "method": "LaMPlace",
+   "metric": "rOverflowV",
+   "value": 2.12
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "metric": "rOverflowV",
+   "value": 2.0
+  },
+  {
+   "method": "DREAMPlace",
+   "metric": "NVP",
+   "value": 4.5
+  },
+  {
+   "method": "MaskRegulate",
+   "metric": "NVP",
+   "value": 2.25
+  },
+  {
+   "method": "MaskPlace",
+   "metric": "NVP",
+   "value": 4.25
+  },
+  {
+   "method": "LaMPlace",
+   "metric": "NVP",
+   "value": 2.75
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "metric": "NVP",
+   "value": 1.25
+  },
+  {
+   "method": "DREAMPlace",
+   "metric": "WNS",
+   "value": 3.75
+  },
+  {
+   "method": "MaskRegulate",
+   "metric": "WNS",
+   "value": 3.38
+  },
+  {
+   "method": "MaskPlace",
+   "metric": "WNS",
+   "value": 4.0
+  },
+  {
+   "method": "LaMPlace",
+   "metric": "WNS",
+   "value": 2.12
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "metric": "WNS",
+   "value": 1.75
+  },
+  {
+   "method": "DREAMPlace",
+   "metric": "TNS",
+   "value": 4.12
+  },
+  {
+   "method": "MaskRegulate",
+   "metric": "TNS",
+   "value": 2.75
+  },
+  {
+   "method": "MaskPlace",
+   "metric": "TNS",
+   "value": 4.5
+  },
+  {
+   "method": "LaMPlace",
+   "metric": "TNS",
+   "value": 2.5
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "metric": "TNS",
+   "value": 1.12
+  }
+ ],
+ "methods": [
+  {
+   "name": "DREAMPlace",
+   "idea": "解析式布局 + 精确密度场（GPU 加速的解析求解器）",
+   "idea_source": "EXPlace §1/§2：analytic method"
+  },
+  {
+   "name": "MaskRegulate",
+   "idea": "RL + 只注入外围（periphery）成本这一种专家知识",
+   "idea_source": "EXPlace §2/§5：incorporates only periphery cost"
+  },
+  {
+   "name": "MaskPlace",
+   "idea": "纯数据驱动的掩码引导 RL，目标只有 HPWL",
+   "idea_source": "EXPlace §2：purely data-driven paradigm optimizing HPWL"
+  },
+  {
+   "name": "LaMPlace",
+   "idea": "基于 BBO（黑盒优化）的布局器",
+   "idea_source": "EXPlace §2：BBO-based LaMPlace"
+  },
+  {
+   "name": "EXPlace (Ours)",
+   "idea": "专家 mask（reg/hier/df/wire）+ 稠密 step 奖励的 RL，再用 DPO 做时序微调",
+   "idea_source": "EXPlace 原文 §3/§4"
+  }
+ ]
+}

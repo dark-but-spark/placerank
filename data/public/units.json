@@ -1,0 +1,65 @@
+{
+  "note": "论文里同名指标的单位可能不同。这里给出到规范单位的换算系数：value_norm = value × factor。只做单位换算，不做量级猜测。",
+  "rWL": {
+    "canonical": "m",
+    "map": {
+      "m": 1,
+      "1e6 um": 1
+    },
+    "why": "1e6 um = 1 m；FlowPlace 的 rWL 与 EXPlace 的 m 数值可直接对齐（158.51 vs 159）。"
+  },
+  "rOverflowH": {
+    "canonical": "%",
+    "map": {
+      "%": 1
+    }
+  },
+  "rOverflowV": {
+    "canonical": "%",
+    "map": {
+      "%": 1
+    }
+  },
+  "NVP": {
+    "canonical": "1e3",
+    "map": {
+      "1e3": 1
+    }
+  },
+  "WNS": {
+    "canonical": "ns",
+    "map": {
+      "ns": 1,
+      "1e3 ps": 1
+    },
+    "why": "1e3 ps = 1 ns；PPAPlace 的 WNS 以 1e3 ps 记，与 EXPlace 的 ns 同量纲。"
+  },
+  "TNS": {
+    "canonical": "ns",
+    "map": {
+      "ns": 1,
+      "1e4 ns": 10000,
+      "1e5 ns": 100000,
+      "1e5 ps": 100
+    },
+    "why": "EXPlace 以 1e4 ns 记（-37.3 → -3.73e5 ns），FlowPlace 以 1e5 ns 记（-3.73 → -3.73e5 ns），PPAPlace 以 1e5 ps 记（-426.91 → -42691 ns）；换算后同量纲。"
+  },
+  "DRC": {
+    "canonical": "count",
+    "map": {
+      "count": 1
+    }
+  },
+  "Power": {
+    "canonical": "W",
+    "map": {
+      "W": 1
+    }
+  },
+  "CellArea": {
+    "canonical": "1e4 um2",
+    "map": {
+      "1e4 um2": 1
+    }
+  }
+}

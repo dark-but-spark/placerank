@@ -28,5 +28,4 @@ data/batches/*
 data/additions/*
 !data/additions/example.json
 !data/additions/.gitkeep
-data/public/
 README.reference.md

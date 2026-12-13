@@ -1,0 +1,1822 @@
+{
+ "paper": {
+  "id": "explace2026",
+  "title": "EXPlace: Expert-Level Placement via Reinforcement Learning",
+  "venue": "ICLR 2026",
+  "year": 2026,
+  "citation": "Chen et al., EXPlace, ICLR 2026",
+  "baseline_method": "DREAMPlace",
+  "note": "同一篇论文的第二张表（OpenROAD benchmarks）：同一 paper id，多文件合并时按 (method,benchmark,metric) 去重。"
+ },
+ "extraction": {
+  "tool": "pdftotext -table (xpdf 4.06)",
+  "table": "Table 3 (OpenROAD benchmarks)",
+  "page": 9,
+  "date": "2026-12-10",
+  "verified": "与 pdfplumber 按列坐标解析交叉核对：DREAMPlace sb 数值 7.13/8.11/9.50/2.97/2.07/4.91 一致；EXPlace rWL 7.92/7.99/8.91/2.68/1.96/4.51 一致"
+ },
+ "methods": [
+  {
+   "name": "DREAMPlace",
+   "idea": "解析式布局 + 精确密度场（GPU 加速的解析求解器）",
+   "idea_source": "EXPlace §1/§2：analytic method"
+  },
+  {
+   "name": "Hier-RTLMP",
+   "idea": "专家规则 + 层次化 RTL 宏布局（analytic 之外的传统流程）",
+   "idea_source": "EXPlace §2 / Table 3 基线"
+  },
+  {
+   "name": "MaskPlace",
+   "idea": "掩码引导的 RL 布局（只优化 HPWL）",
+   "idea_source": "EXPlace §2"
+  },
+  {
+   "name": "MaskRegulate",
+   "idea": "RL + 只注入外围（periphery）成本这一种专家知识",
+   "idea_source": "EXPlace §2/§5"
+  },
+  {
+   "name": "LaMPlace",
+   "idea": "基于 BBO（黑盒优化）的布局器",
+   "idea_source": "EXPlace §2：BBO-based LaMPlace"
+  },
+  {
+   "name": "EXPlace (Ours)",
+   "idea": "专家 mask（reg/hier/df/wire）+ 稠密 step 奖励的 RL，再用 DPO 做时序微调",
+   "idea_source": "EXPlace 原文 §3/§4"
+  }
+ ],
+ "metrics": [
+  {
+   "id": "rWL",
+   "label": "rWL",
+   "unit": "m",
+   "direction": "min",
+   "source": "OpenROAD global router（routed wirelength）"
+  },
+  {
+   "id": "WNS",
+   "label": "WNS",
+   "unit": "ns",
+   "direction": "max",
+   "source": "OpenTimer / OpenROAD STA"
+  },
+  {
+   "id": "TNS",
+   "label": "TNS",
+   "unit": "ns",
+   "direction": "max",
+   "source": "OpenTimer / OpenROAD STA"
+  },
+  {
+   "id": "DRC",
+   "label": "DRC",
+   "unit": "count",
+   "direction": "min",
+   "source": "OpenROAD detailed routing（DRC 计数）"
+  },
+  {
+   "id": "Power",
+   "label": "Power",
+   "unit": "W",
+   "direction": "min",
+   "source": "OpenROAD"
+  },
+  {
+   "id": "CellArea",
+   "label": "CellArea",
+   "unit": "1e4 um2",
+   "direction": "min",
+   "source": "OpenROAD"
+  }
+ ],
+ "benchmarks": [
+  {
+   "id": "ariane133",
+   "family": "OpenROAD",
+   "label": "ariane133"
+  },
+  {
+   "id": "ariane136",
+   "family": "OpenROAD",
+   "label": "ariane136"
+  },
+  {
+   "id": "bp",
+   "family": "OpenROAD",
+   "label": "bp"
+  },
+  {
+   "id": "bp_be",
+   "family": "OpenROAD",
+   "label": "bp_be"
+  },
+  {
+   "id": "bp_fe",
+   "family": "OpenROAD",
+   "label": "bp_fe"
+  },
+  {
+   "id": "swerv_wrapper",
+   "family": "OpenROAD",
+   "label": "swerv_wrapper"
+  }
+ ],
+ "results": [
+  {
+   "method": "DREAMPlace",
+   "benchmark": "ariane133",
+   "metric": "rWL",
+   "value": 7.13,
+   "unit": "m"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "ariane136",
+   "metric": "rWL",
+   "value": 8.11,
+   "unit": "m"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp",
+   "metric": "rWL",
+   "value": 9.5,
+   "unit": "m"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp_be",
+   "metric": "rWL",
+   "value": 2.97,
+   "unit": "m"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp_fe",
+   "metric": "rWL",
+   "value": 2.07,
+   "unit": "m"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "rWL",
+   "value": 4.91,
+   "unit": "m"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "ariane133",
+   "metric": "WNS",
+   "value": -1.33,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "ariane136",
+   "metric": "WNS",
+   "value": -1.28,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp",
+   "metric": "WNS",
+   "value": -4.71,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp_be",
+   "metric": "WNS",
+   "value": -1.12,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp_fe",
+   "metric": "WNS",
+   "value": -0.82,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "WNS",
+   "value": -0.73,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "ariane133",
+   "metric": "TNS",
+   "value": -3640.33,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "ariane136",
+   "metric": "TNS",
+   "value": -3517.62,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp",
+   "metric": "TNS",
+   "value": -129.52,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp_be",
+   "metric": "TNS",
+   "value": -230.09,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp_fe",
+   "metric": "TNS",
+   "value": -88.98,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "TNS",
+   "value": -698.98,
+   "unit": "ns"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "ariane133",
+   "metric": "DRC",
+   "value": 18.0,
+   "unit": "count"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "ariane136",
+   "metric": "DRC",
+   "value": 26.0,
+   "unit": "count"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp",
+   "metric": "DRC",
+   "value": 274.0,
+   "unit": "count"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp_be",
+   "metric": "DRC",
+   "value": 269.0,
+   "unit": "count"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp_fe",
+   "metric": "DRC",
+   "value": 79.0,
+   "unit": "count"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "DRC",
+   "value": 2871.0,
+   "unit": "count"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "ariane133",
+   "metric": "Power",
+   "value": 0.4537,
+   "unit": "W"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "ariane136",
+   "metric": "Power",
+   "value": 0.5182,
+   "unit": "W"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp",
+   "metric": "Power",
+   "value": 0.4954,
+   "unit": "W"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp_be",
+   "metric": "Power",
+   "value": 0.2025,
+   "unit": "W"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp_fe",
+   "metric": "Power",
+   "value": 0.2141,
+   "unit": "W"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "Power",
+   "value": 0.2701,
+   "unit": "W"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "ariane133",
+   "metric": "CellArea",
+   "value": 38.55,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "ariane136",
+   "metric": "CellArea",
+   "value": 40.04,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp",
+   "metric": "CellArea",
+   "value": 52.72,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp_be",
+   "metric": "CellArea",
+   "value": 12.27,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "bp_fe",
+   "metric": "CellArea",
+   "value": 7.5,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "CellArea",
+   "value": 23.08,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "ariane133",
+   "metric": "rWL",
+   "value": 7.59,
+   "unit": "m"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "ariane136",
+   "metric": "rWL",
+   "value": 7.85,
+   "unit": "m"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp",
+   "metric": "rWL",
+   "value": 9.81,
+   "unit": "m"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp_be",
+   "metric": "rWL",
+   "value": 3.06,
+   "unit": "m"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp_fe",
+   "metric": "rWL",
+   "value": 2.24,
+   "unit": "m"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "swerv_wrapper",
+   "metric": "rWL",
+   "value": 5.5,
+   "unit": "m"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "ariane133",
+   "metric": "WNS",
+   "value": -1.13,
+   "unit": "ns"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "ariane136",
+   "metric": "WNS",
+   "value": -1.19,
+   "unit": "ns"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp",
+   "metric": "WNS",
+   "value": -4.63,
+   "unit": "ns"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp_be",
+   "metric": "WNS",
+   "value": -1.24,
+   "unit": "ns"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp_fe",
+   "metric": "WNS",
+   "value": -0.52,
+   "unit": "ns"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "swerv_wrapper",
+   "metric": "WNS",
+   "value": -0.72,
+   "unit": "ns"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "ariane133",
+   "metric": "TNS",
+   "value": -2892.99,
+   "unit": "ns"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "ariane136",
+   "metric": "TNS",
+   "value": -3085.98,
+   "unit": "ns"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp",
+   "metric": "TNS",
+   "value": -918.45,
+   "unit": "ns"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp_be",
+   "metric": "TNS",
+   "value": -382.62,
+   "unit": "ns"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp_fe",
+   "metric": "TNS",
+   "value": -113.74,
+   "unit": "ns"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "swerv_wrapper",
+   "metric": "TNS",
+   "value": -649.06,
+   "unit": "ns"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "ariane133",
+   "metric": "DRC",
+   "value": 6.0,
+   "unit": "count"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "ariane136",
+   "metric": "DRC",
+   "value": 10.0,
+   "unit": "count"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp",
+   "metric": "DRC",
+   "value": 458.0,
+   "unit": "count"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp_be",
+   "metric": "DRC",
+   "value": 2400.0,
+   "unit": "count"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp_fe",
+   "metric": "DRC",
+   "value": 273.0,
+   "unit": "count"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "swerv_wrapper",
+   "metric": "DRC",
+   "value": 4841.0,
+   "unit": "count"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "ariane133",
+   "metric": "Power",
+   "value": 0.4481,
+   "unit": "W"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "ariane136",
+   "metric": "Power",
+   "value": 0.4991,
+   "unit": "W"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp",
+   "metric": "Power",
+   "value": 0.4985,
+   "unit": "W"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp_be",
+   "metric": "Power",
+   "value": 0.2055,
+   "unit": "W"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp_fe",
+   "metric": "Power",
+   "value": 0.213,
+   "unit": "W"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "swerv_wrapper",
+   "metric": "Power",
+   "value": 0.267,
+   "unit": "W"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "ariane133",
+   "metric": "CellArea",
+   "value": 38.88,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "ariane136",
+   "metric": "CellArea",
+   "value": 40.06,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp",
+   "metric": "CellArea",
+   "value": 53.35,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp_be",
+   "metric": "CellArea",
+   "value": 12.34,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "bp_fe",
+   "metric": "CellArea",
+   "value": 7.43,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "Hier-RTLMP",
+   "benchmark": "swerv_wrapper",
+   "metric": "CellArea",
+   "value": 23.31,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "ariane133",
+   "metric": "rWL",
+   "value": 7.21,
+   "unit": "m"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "ariane136",
+   "metric": "rWL",
+   "value": 7.8,
+   "unit": "m"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp",
+   "metric": "rWL",
+   "value": 10.94,
+   "unit": "m"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp_be",
+   "metric": "rWL",
+   "value": 2.63,
+   "unit": "m"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp_fe",
+   "metric": "rWL",
+   "value": 2.21,
+   "unit": "m"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "rWL",
+   "value": 5.52,
+   "unit": "m"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "ariane133",
+   "metric": "WNS",
+   "value": -1.28,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "ariane136",
+   "metric": "WNS",
+   "value": -1.32,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp",
+   "metric": "WNS",
+   "value": -4.66,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp_be",
+   "metric": "WNS",
+   "value": -1.06,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp_fe",
+   "metric": "WNS",
+   "value": -0.53,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "WNS",
+   "value": -1.43,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "ariane133",
+   "metric": "TNS",
+   "value": -3760.32,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "ariane136",
+   "metric": "TNS",
+   "value": -3713.91,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp",
+   "metric": "TNS",
+   "value": -142.35,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp_be",
+   "metric": "TNS",
+   "value": -226.37,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp_fe",
+   "metric": "TNS",
+   "value": -90.62,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "TNS",
+   "value": -1410.02,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "ariane133",
+   "metric": "DRC",
+   "value": 20.0,
+   "unit": "count"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "ariane136",
+   "metric": "DRC",
+   "value": 131.0,
+   "unit": "count"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp",
+   "metric": "DRC",
+   "value": 13435.0,
+   "unit": "count"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp_be",
+   "metric": "DRC",
+   "value": 100.0,
+   "unit": "count"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp_fe",
+   "metric": "DRC",
+   "value": 1255.0,
+   "unit": "count"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "DRC",
+   "value": 1131.0,
+   "unit": "count"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "ariane133",
+   "metric": "Power",
+   "value": 0.4512,
+   "unit": "W"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "ariane136",
+   "metric": "Power",
+   "value": 0.4976,
+   "unit": "W"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp",
+   "metric": "Power",
+   "value": 0.4957,
+   "unit": "W"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp_be",
+   "metric": "Power",
+   "value": 0.2032,
+   "unit": "W"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp_fe",
+   "metric": "Power",
+   "value": 0.2152,
+   "unit": "W"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "Power",
+   "value": 0.2732,
+   "unit": "W"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "ariane133",
+   "metric": "CellArea",
+   "value": 38.58,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "ariane136",
+   "metric": "CellArea",
+   "value": 39.81,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp",
+   "metric": "CellArea",
+   "value": 53.84,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp_be",
+   "metric": "CellArea",
+   "value": 12.24,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "bp_fe",
+   "metric": "CellArea",
+   "value": 7.41,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "CellArea",
+   "value": 23.46,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "ariane133",
+   "metric": "rWL",
+   "value": 8.57,
+   "unit": "m"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "ariane136",
+   "metric": "rWL",
+   "value": 8.83,
+   "unit": "m"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp",
+   "metric": "rWL",
+   "value": 10.17,
+   "unit": "m"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp_be",
+   "metric": "rWL",
+   "value": 3.4,
+   "unit": "m"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp_fe",
+   "metric": "rWL",
+   "value": 2.26,
+   "unit": "m"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "swerv_wrapper",
+   "metric": "rWL",
+   "value": 5.25,
+   "unit": "m"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "ariane133",
+   "metric": "WNS",
+   "value": -1.06,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "ariane136",
+   "metric": "WNS",
+   "value": -1.14,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp",
+   "metric": "WNS",
+   "value": -4.76,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp_be",
+   "metric": "WNS",
+   "value": -1.16,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp_fe",
+   "metric": "WNS",
+   "value": -0.49,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "swerv_wrapper",
+   "metric": "WNS",
+   "value": -0.66,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "ariane133",
+   "metric": "TNS",
+   "value": -2877.32,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "ariane136",
+   "metric": "TNS",
+   "value": -3003.3,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp",
+   "metric": "TNS",
+   "value": -56.41,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp_be",
+   "metric": "TNS",
+   "value": -262.01,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp_fe",
+   "metric": "TNS",
+   "value": -90.79,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "swerv_wrapper",
+   "metric": "TNS",
+   "value": -506.76,
+   "unit": "ns"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "ariane133",
+   "metric": "DRC",
+   "value": 9.0,
+   "unit": "count"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "ariane136",
+   "metric": "DRC",
+   "value": 54.0,
+   "unit": "count"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp",
+   "metric": "DRC",
+   "value": 74.0,
+   "unit": "count"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp_be",
+   "metric": "DRC",
+   "value": 9011.0,
+   "unit": "count"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp_fe",
+   "metric": "DRC",
+   "value": 5581.0,
+   "unit": "count"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "swerv_wrapper",
+   "metric": "DRC",
+   "value": 2980.0,
+   "unit": "count"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "ariane133",
+   "metric": "Power",
+   "value": 0.4494,
+   "unit": "W"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "ariane136",
+   "metric": "Power",
+   "value": 0.5049,
+   "unit": "W"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp",
+   "metric": "Power",
+   "value": 0.5501,
+   "unit": "W"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp_be",
+   "metric": "Power",
+   "value": 0.2079,
+   "unit": "W"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp_fe",
+   "metric": "Power",
+   "value": 0.212,
+   "unit": "W"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "swerv_wrapper",
+   "metric": "Power",
+   "value": 0.2747,
+   "unit": "W"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "ariane133",
+   "metric": "CellArea",
+   "value": 39.69,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "ariane136",
+   "metric": "CellArea",
+   "value": 40.8,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp",
+   "metric": "CellArea",
+   "value": 53.8,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp_be",
+   "metric": "CellArea",
+   "value": 12.52,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "bp_fe",
+   "metric": "CellArea",
+   "value": 7.29,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "MaskRegulate",
+   "benchmark": "swerv_wrapper",
+   "metric": "CellArea",
+   "value": 23.25,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "ariane133",
+   "metric": "rWL",
+   "value": 7.96,
+   "unit": "m"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "ariane136",
+   "metric": "rWL",
+   "value": 8.1,
+   "unit": "m"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp",
+   "metric": "rWL",
+   "value": 10.55,
+   "unit": "m"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp_be",
+   "metric": "rWL",
+   "value": 2.91,
+   "unit": "m"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp_fe",
+   "metric": "rWL",
+   "value": 2.13,
+   "unit": "m"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "rWL",
+   "value": 4.39,
+   "unit": "m"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "ariane133",
+   "metric": "WNS",
+   "value": -1.04,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "ariane136",
+   "metric": "WNS",
+   "value": -1.18,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp",
+   "metric": "WNS",
+   "value": -4.84,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp_be",
+   "metric": "WNS",
+   "value": -1.36,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp_fe",
+   "metric": "WNS",
+   "value": -0.53,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "WNS",
+   "value": -0.76,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "ariane133",
+   "metric": "TNS",
+   "value": -2758.19,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "ariane136",
+   "metric": "TNS",
+   "value": -3030.05,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp",
+   "metric": "TNS",
+   "value": -329.68,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp_be",
+   "metric": "TNS",
+   "value": -360.87,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp_fe",
+   "metric": "TNS",
+   "value": -97.9,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "TNS",
+   "value": -547.59,
+   "unit": "ns"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "ariane133",
+   "metric": "DRC",
+   "value": 602.0,
+   "unit": "count"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "ariane136",
+   "metric": "DRC",
+   "value": 9.0,
+   "unit": "count"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp",
+   "metric": "DRC",
+   "value": 4692.0,
+   "unit": "count"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp_be",
+   "metric": "DRC",
+   "value": 395.0,
+   "unit": "count"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp_fe",
+   "metric": "DRC",
+   "value": 3721.0,
+   "unit": "count"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "DRC",
+   "value": 1096.0,
+   "unit": "count"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "ariane133",
+   "metric": "Power",
+   "value": 0.4477,
+   "unit": "W"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "ariane136",
+   "metric": "Power",
+   "value": 0.4969,
+   "unit": "W"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp",
+   "metric": "Power",
+   "value": 0.5211,
+   "unit": "W"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp_be",
+   "metric": "Power",
+   "value": 0.2033,
+   "unit": "W"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp_fe",
+   "metric": "Power",
+   "value": 0.2095,
+   "unit": "W"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "Power",
+   "value": 0.2656,
+   "unit": "W"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "ariane133",
+   "metric": "CellArea",
+   "value": 38.86,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "ariane136",
+   "metric": "CellArea",
+   "value": 40.26,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp",
+   "metric": "CellArea",
+   "value": 54.0,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp_be",
+   "metric": "CellArea",
+   "value": 12.39,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "bp_fe",
+   "metric": "CellArea",
+   "value": 7.37,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "swerv_wrapper",
+   "metric": "CellArea",
+   "value": 22.91,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "ariane133",
+   "metric": "rWL",
+   "value": 7.92,
+   "unit": "m"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "ariane136",
+   "metric": "rWL",
+   "value": 7.99,
+   "unit": "m"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp",
+   "metric": "rWL",
+   "value": 8.91,
+   "unit": "m"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp_be",
+   "metric": "rWL",
+   "value": 2.68,
+   "unit": "m"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp_fe",
+   "metric": "rWL",
+   "value": 1.96,
+   "unit": "m"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "swerv_wrapper",
+   "metric": "rWL",
+   "value": 4.51,
+   "unit": "m"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "ariane133",
+   "metric": "WNS",
+   "value": -1.07,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "ariane136",
+   "metric": "WNS",
+   "value": -1.08,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp",
+   "metric": "WNS",
+   "value": -4.66,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp_be",
+   "metric": "WNS",
+   "value": -1.11,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp_fe",
+   "metric": "WNS",
+   "value": -0.49,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "swerv_wrapper",
+   "metric": "WNS",
+   "value": -0.57,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "ariane133",
+   "metric": "TNS",
+   "value": -2711.8,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "ariane136",
+   "metric": "TNS",
+   "value": -2834.88,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp",
+   "metric": "TNS",
+   "value": -50.09,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp_be",
+   "metric": "TNS",
+   "value": -257.73,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp_fe",
+   "metric": "TNS",
+   "value": -77.33,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "swerv_wrapper",
+   "metric": "TNS",
+   "value": -458.8,
+   "unit": "ns"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "ariane133",
+   "metric": "DRC",
+   "value": 8.0,
+   "unit": "count"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "ariane136",
+   "metric": "DRC",
+   "value": 8.0,
+   "unit": "count"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp",
+   "metric": "DRC",
+   "value": 49.0,
+   "unit": "count"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp_be",
+   "metric": "DRC",
+   "value": 8.0,
+   "unit": "count"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp_fe",
+   "metric": "DRC",
+   "value": 0.0,
+   "unit": "count"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "swerv_wrapper",
+   "metric": "DRC",
+   "value": 1167.0,
+   "unit": "count"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "ariane133",
+   "metric": "Power",
+   "value": 0.4472,
+   "unit": "W"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "ariane136",
+   "metric": "Power",
+   "value": 0.4996,
+   "unit": "W"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp",
+   "metric": "Power",
+   "value": 0.5038,
+   "unit": "W"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp_be",
+   "metric": "Power",
+   "value": 0.2012,
+   "unit": "W"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp_fe",
+   "metric": "Power",
+   "value": 0.2083,
+   "unit": "W"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "swerv_wrapper",
+   "metric": "Power",
+   "value": 0.2681,
+   "unit": "W"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "ariane133",
+   "metric": "CellArea",
+   "value": 39.15,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "ariane136",
+   "metric": "CellArea",
+   "value": 40.07,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp",
+   "metric": "CellArea",
+   "value": 52.92,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp_be",
+   "metric": "CellArea",
+   "value": 12.21,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "bp_fe",
+   "metric": "CellArea",
+   "value": 7.27,
+   "unit": "1e4 um2"
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "benchmark": "swerv_wrapper",
+   "metric": "CellArea",
+   "value": 22.85,
+   "unit": "1e4 um2"
+  }
+ ],
+ "ranks": [
+  {
+   "method": "DREAMPlace",
+   "metric": "rWL",
+   "value": 2.83
+  },
+  {
+   "method": "DREAMPlace",
+   "metric": "WNS",
+   "value": 4.67
+  },
+  {
+   "method": "DREAMPlace",
+   "metric": "TNS",
+   "value": 3.67
+  },
+  {
+   "method": "DREAMPlace",
+   "metric": "DRC",
+   "value": 3.17
+  },
+  {
+   "method": "DREAMPlace",
+   "metric": "Power",
+   "value": 4.0
+  },
+  {
+   "method": "DREAMPlace",
+   "metric": "CellArea",
+   "value": 2.67
+  },
+  {
+   "method": "Hier-RTLMP",
+   "metric": "rWL",
+   "value": 3.83
+  },
+  {
+   "method": "Hier-RTLMP",
+   "metric": "WNS",
+   "value": 3.33
+  },
+  {
+   "method": "Hier-RTLMP",
+   "metric": "TNS",
+   "value": 5.0
+  },
+  {
+   "method": "Hier-RTLMP",
+   "metric": "DRC",
+   "value": 3.5
+  },
+  {
+   "method": "Hier-RTLMP",
+   "metric": "Power",
+   "value": 3.33
+  },
+  {
+   "method": "Hier-RTLMP",
+   "metric": "CellArea",
+   "value": 4.0
+  },
+  {
+   "method": "MaskPlace",
+   "metric": "rWL",
+   "value": 3.33
+  },
+  {
+   "method": "MaskPlace",
+   "metric": "WNS",
+   "value": 4.33
+  },
+  {
+   "method": "MaskPlace",
+   "metric": "TNS",
+   "value": 4.33
+  },
+  {
+   "method": "MaskPlace",
+   "metric": "DRC",
+   "value": 4.0
+  },
+  {
+   "method": "MaskPlace",
+   "metric": "Power",
+   "value": 3.83
+  },
+  {
+   "method": "MaskPlace",
+   "metric": "CellArea",
+   "value": 3.33
+  },
+  {
+   "method": "MaskRegulate",
+   "metric": "rWL",
+   "value": 5.33
+  },
+  {
+   "method": "MaskRegulate",
+   "metric": "WNS",
+   "value": 2.67
+  },
+  {
+   "method": "MaskRegulate",
+   "metric": "TNS",
+   "value": 2.83
+  },
+  {
+   "method": "MaskRegulate",
+   "metric": "DRC",
+   "value": 4.33
+  },
+  {
+   "method": "MaskRegulate",
+   "metric": "Power",
+   "value": 5.0
+  },
+  {
+   "method": "MaskRegulate",
+   "metric": "CellArea",
+   "value": 4.67
+  },
+  {
+   "method": "LaMPlace",
+   "metric": "rWL",
+   "value": 3.5
+  },
+  {
+   "method": "LaMPlace",
+   "metric": "WNS",
+   "value": 4.17
+  },
+  {
+   "method": "LaMPlace",
+   "metric": "TNS",
+   "value": 3.83
+  },
+  {
+   "method": "LaMPlace",
+   "metric": "DRC",
+   "value": 3.67
+  },
+  {
+   "method": "LaMPlace",
+   "metric": "Power",
+   "value": 2.5
+  },
+  {
+   "method": "LaMPlace",
+   "metric": "CellArea",
+   "value": 4.0
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "metric": "rWL",
+   "value": 2.17
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "metric": "WNS",
+   "value": 1.83
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "metric": "TNS",
+   "value": 1.33
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "metric": "DRC",
+   "value": 1.6
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "metric": "Power",
+   "value": 2.33
+  },
+  {
+   "method": "EXPlace (Ours)",
+   "metric": "CellArea",
+   "value": 2.33
+  }
+ ]
+}

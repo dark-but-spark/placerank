@@ -1,0 +1,278 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PlaceRank paper-results database",
+  "description": "公开的论文结果数据库：一格一个值，带单位、表号与来源。只收录能从 PDF 表格逐格核对的值。",
+  "type": "object",
+  "required": [
+    "schema",
+    "generated_at",
+    "papers",
+    "benchmarks",
+    "metrics",
+    "results",
+    "methods"
+  ],
+  "properties": {
+    "schema": {
+      "const": "paper_results/1.1"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "papers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "venue",
+          "year",
+          "citation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "venue": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "url": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "source_file": {
+            "type": "string"
+          },
+          "extraction": {
+            "type": "object",
+            "required": [
+              "tool",
+              "table",
+              "date"
+            ],
+            "properties": {
+              "tool": {
+                "type": "string",
+                "description": "抽取工具，如 pdftotext -table (xpdf 4.06)"
+              },
+              "table": {
+                "type": "string"
+              },
+              "page": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "date": {
+                "type": "string"
+              },
+              "verified": {
+                "type": "string",
+                "description": "人工复核方式/抽样点"
+              }
+            }
+          },
+          "baseline_method": {
+            "type": "string",
+            "description": "文献臂 Δ% 的参照方法名（须在 methods 里）"
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "benchmarks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "family"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string",
+            "description": "如 ICCAD 2015 / OpenROAD / ISPD 2005"
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "direction",
+          "units"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "min",
+              "max"
+            ]
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "同一指标在不同论文里单位可能不同（WNS: ns vs 1e3 ps），因此按结果行记录"
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "paper",
+          "method",
+          "benchmark",
+          "metric",
+          "value",
+          "unit"
+        ],
+        "properties": {
+          "paper": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "benchmark": {
+            "type": "string"
+          },
+          "metric": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "value_norm": {
+            "type": "number",
+            "description": "按 units.json 归一化后的值"
+          },
+          "unit_norm": {
+            "type": "string",
+            "description": "规范单位（rWL→m, TNS/WNS→ns）"
+          }
+        }
+      }
+    },
+    "ranks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "paper",
+          "method",
+          "metric",
+          "value"
+        ],
+        "properties": {
+          "paper": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "metric": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "stats": {
+      "type": "object"
+    },
+    "methods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "idea": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "一句话思路，必须可核实"
+          },
+          "idea_source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "units_ref": {
+      "type": "string"
+    }
+  }
+}

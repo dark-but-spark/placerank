@@ -48,4 +48,6 @@ def _public_papers_path() -> Path:
 
 
 PUBLIC_PAPERS = _public_papers_path()
-COLLECTOR = ROOT / "script" / "collect_paper_results.py"
+COLLECTOR = (HOME / "tools" / "collect_paper_results.py"
+             if (HOME / "tools" / "collect_paper_results.py").exists()
+             else ROOT / "script" / "collect_paper_results.py")

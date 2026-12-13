@@ -3,6 +3,7 @@
   "use strict";
 
   const DATA = window.__PLACERANK_DATA__;
+  const PUBLIC_ONLY = !!DATA.public_only;
   if (!DATA) {
     document.body.innerHTML =
       '<div style="padding:48px;font:14px/1.6 system-ui;color:#e8f0f9;background:#0b1016;min-height:100vh">' +
@@ -132,7 +133,7 @@
 
   function readHash() {
     const p = new URLSearchParams(location.hash.replace(/^#/, ""));
-    state.metric = "hpwl";
+    state.metric = PUBLIC_ONLY ? "rwl" : "hpwl";
     state.basis = "best";
     state.bench = "all";
     state.q = "";
@@ -302,7 +303,9 @@
     $("#railFoot").innerHTML = `
       <b>${DATA.stats.experiments}</b> 个批次 · <b>${DATA.stats.arms}</b> 条臂<br>
       <b>${DATA.stats.seeds}</b> 个 (run, seed) · 生成于 ${esc(DATA.generated_at)}<br>
-      归档 ${DATA.stats.records_arms} · 账本 ${DATA.stats.ledger_arms} · 手工 ${DATA.stats.manual_arms || 0}`;
+      ${PUBLIC_ONLY ? "公开数据：论文 " + ((DATA.papers && DATA.papers.papers || []).length) + " 篇 · 文献臂 " + DATA.stats.arms
+        : "归档 " + DATA.stats.records_arms + " · 账本 " + DATA.stats.ledger_arms + " · 手工 " + (DATA.stats.manual_arms || 0)}
+      ${PUBLIC_ONLY ? '<div class="pub-note">公开演示：只含论文数据，无内部 run</div>' : ""}`;
   }
 
   /* ───────────────────────── header / legend ───────────────────────── */
@@ -1378,7 +1381,25 @@
   }
 
   /* ───────────────────────── boot ───────────────────────── */
+  function setupPublicMode() {
+    if (!PUBLIC_ONLY) return;
+    document.body.classList.add("public-mode");
+    ["rebuildBtn", "openLedger"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
+    });
+    ["incLedger", "incOld"].forEach(id => {
+      const el = document.getElementById(id);
+      const sw = el && el.closest(".switch");
+      if (sw) sw.style.display = "none";
+    });
+    const sub = document.querySelector(".brand-sub");
+    if (sub) sub.textContent = "芯片布局 · 公开排行榜";
+    document.title = "PlaceRank · 公开论文排行榜";
+  }
+
   readHash();
+  setupPublicMode();
   window.__PR = { state, armById, expById, benchById };
   document.querySelectorAll("[data-basis]").forEach(b =>
     b.classList.toggle("active", b.dataset.basis === state.basis));
