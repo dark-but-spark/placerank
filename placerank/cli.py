@@ -21,6 +21,7 @@ script/collect_paper_results.py，保证「网页按钮」「CLI」「cron」走
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -298,12 +299,156 @@ def cmd_site(args) -> int:
     (out / "data" / "site-data.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
+
+    # 云端“固定数据”：manifest 记录版本、计数与 sha256，任何人可核对
+    raw_json = (out / "data" / "site-data.json").read_bytes()
+    raw_js = (out / "data" / "site-data.js").read_bytes()
+    manifest = {
+        "schema": "placerank.site/1",
+        "generator": f"placerank {__version__}",
+        "generated_at": payload.get("generated_at"),
+        "public_only": True,
+        "immutable_snapshot": True,
+        "stats": payload["stats"],
+        "papers": [p["id"] for p in (payload.get("papers") or {}).get("papers", [])],
+        "benchmarks": [b["id"] for b in payload["benchmarks"]],
+        "metrics": [m["id"] for m in payload["registry"]["metrics"]],
+        "files": {
+            "site-data.json": hashlib.sha256(raw_json).hexdigest(),
+            "site-data.js": hashlib.sha256(raw_js).hexdigest(),
+        },
+    }
+    (out / "data" / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
     st = payload["stats"]
     pub = payload.get("papers") or {}
     print(f"✓ 静态站点 -> {out}")
     print(f"  文献臂 {st['arms']} 条 · 论文 {len(pub.get('papers') or [])} 篇 · "
           f"{len(payload['benchmarks'])} 个设计")
-    print("  只含公开论文数据；内部 run / 注释 / 基线未导出")
+    print(f"  只含公开论文数据；内部 run / 注释 / 基线未导出")
+    print(f"  manifest: data/manifest.json  sha256={manifest['files']['site-data.json'][:12]}…")
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+# 数据体检：连接情况（arm↔benchmark/metric/baseline/paper）
+# --------------------------------------------------------------------------- #
+def cmd_audit(args) -> int:
+    payload = _payload()
+    reg = payload.get("registry") or {}
+    metrics = reg.get("metrics") or []
+    metric_ids = [m["id"] for m in metrics]
+    internal_ids = [m["id"] for m in metrics if "internal" in (m.get("kinds") or [])]
+    paper_ids = [m["id"] for m in metrics if "paper" in (m.get("kinds") or [])]
+    benches = {b["id"]: b for b in payload["benchmarks"]}
+    arms = payload["arms"]
+    exps = {e["id"]: e for e in payload["experiments"]}
+    papers = payload.get("papers") or {}
+    paper_by_id = {p["id"]: p for p in papers.get("papers", [])}
+
+    issues = []
+    # 1) arm -> benchmark / metric
+    for a in arms:
+        if a["bench"] not in benches:
+            issues.append(f"arm {a['id']} 的电路 {a['bench']} 不在 benchmark 列表")
+        for k, v in (a.get("best") or {}).items():
+            if v is not None and k not in metric_ids:
+                issues.append(f"arm {a['id']} 有未注册指标 {k}")
+    # 2) 内部臂 -> 基线
+    base_ok = {}
+    for b in payload["benchmarks"]:
+        best = (b.get("baseline") or {}).get("best") or {}
+        base_ok[b["id"]] = best.get("hpwl") is not None or best.get("rwl") is not None
+    for a in arms:
+        if a["source"] != "paper" and not base_ok.get(a["bench"]):
+            issues.append(f"内部臂 {a['id']} 所在电路没有基线（Δ% 不可算）")
+    # 3) 文献臂 -> 论文 / 文献基线
+    missing_paper_base = {}
+    for a in arms:
+        if a["source"] != "paper":
+            continue
+        if a.get("paper") not in paper_by_id:
+            issues.append(f"文献臂 {a['id']} 指向未知论文 {a.get('paper')}")
+        pb = (a.get("paper_base") or {}).get("best") or {}
+        if a["key"] != a.get("paper_base_method") and not any(v is not None for v in pb.values()):
+            missing_paper_base.setdefault(a["bench"], []).append(a["key"])
+    # 4) 对比连接
+    with_ctrl = [e for e in payload["experiments"]
+                 if (e.get("controls") or {}) and e["source"] != "paper"]
+    fam = {}
+    for a in arms:
+        if a["source"] != "paper":
+            fam[(a["exp"], a["bench"])] = fam.get((a["exp"], a["bench"]), 0) + 1
+    ledger_linked = sum(1 for e in payload["experiments"] if e.get("ledger"))
+    # 5) 论文链接与覆盖
+    link_cov = {"arxiv": 0, "doi": 0, "code": 0, "none": 0}
+    for p in paper_by_id.values():
+        l = p.get("links") or {}
+        if l.get("arxiv"):
+            link_cov["arxiv"] += 1
+        if l.get("doi"):
+            link_cov["doi"] += 1
+        if l.get("code"):
+            link_cov["code"] += 1
+        if not any(l.get(k) for k in ("arxiv", "doi", "code", "openreview", "url", "pdf")):
+            link_cov["none"] += 1
+    coverage = {}
+    for r in papers.get("results", []):
+        key = (r["paper"], r["benchmark"])
+        coverage.setdefault(key, set()).add(r["metric"])
+
+    if args.json:
+        out = {
+            "stats": payload["stats"],
+            "registry": {"metrics": metric_ids, "internal": internal_ids,
+                         "paper": paper_ids, "benchmarks": list(benches)},
+            "issues": issues,
+            "baselines": base_ok,
+            "paper_missing_baseline": missing_paper_base,
+            "controls": len(with_ctrl),
+            "ablation_families": len(fam),
+            "papers_with_ledger": ledger_linked,
+            "links": link_cov,
+            "coverage": {"|".join(k): sorted(v) for k, v in coverage.items()},
+        }
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 0 if not issues else 1
+
+    st = payload["stats"]
+    print("== 数据规模")
+    print(f"  论文 {len(paper_by_id)} 篇 / 方法 {len(papers.get('methods', []))} 个 / "
+          f"设计 {len(benches)} 个 / 指标 {len(metrics)} 个"
+          f"（内部 {len(internal_ids)}，文献 {len(paper_ids)}）")
+    print(f"  论文结果 {len(papers.get('results', []))} 条 / avg rank {len(papers.get('ranks', []))} 条")
+    print(f"  臂 {st['arms']} 条（归档 {st['records_arms']} · 账本 {st['ledger_arms']} · "
+          f"文献 {sum(1 for a in arms if a['source'] == 'paper')}）· "
+          f"批次 {st['experiments']} · {st['seeds']} (run,seed)")
+    print("== 连接完整性")
+    print(f"  arm→benchmark/metric：{'OK' if not [i for i in issues if '电路' in i or '指标' in i] else '有问题'}")
+    ok_b = sum(1 for v in base_ok.values() if v)
+    print(f"  电路基线：{ok_b}/{len(base_ok)} 可解析")
+    if missing_paper_base:
+        print("  文献基线缺口：")
+        for b, ks in missing_paper_base.items():
+            print(f"    {b}: {', '.join(sorted(set(ks))[:4])}{' …' if len(set(ks)) > 4 else ''}")
+    print(f"  论文外链：arXiv {link_cov['arxiv']} · DOI {link_cov['doi']} · 代码 {link_cov['code']}"
+          f" · 待补 {link_cov['none']}")
+    print("== 对比连接")
+    print(f"  带对照臂的实验 {len(with_ctrl)} 个 · 消融家族 {len(fam)} 个 · "
+          f"挂到批次上的账本条目 {ledger_linked}")
+    print("== 论文覆盖（设计×指标）")
+    for pid in sorted(paper_by_id):
+        ds = [b for (p, b) in coverage if p == pid]
+        ms = sorted({m for (p, _b), s in coverage.items() if p == pid for m in s})
+        print(f"  {pid:<18} {len(ds):>2} 设计 · {len(ms)} 指标：{', '.join(ms)}")
+    if issues:
+        print(f"== 问题 {len(issues)} 条")
+        for i in issues[:12]:
+            print("  - " + i)
+        if len(issues) > 12:
+            print(f"  … 还有 {len(issues) - 12} 条")
+        return 1
+    print("== 结果：连接完整，没有断裂引用")
     return 0
 
 
@@ -581,6 +726,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("action", nargs="?", default="list",
                    choices=["list", "check", "collect"])
     p.set_defaults(func=cmd_papers)
+
+    p = sub.add_parser("audit", help="数据连接体检（arm↔电路/指标/基线/论文）")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_audit)
 
     p = sub.add_parser("site", help="导出静态站点（GitHub Pages，只含论文数据）")
     p.add_argument("--out", default="dist")

@@ -6,7 +6,12 @@
   "year": 2026,
   "citation": "Ruogu Chen and Jie Han, PPAPlace, ICCAD 2026",
   "note": "只在 superblue16/18 上给了最终时序；基线数字来自 LaMPlace 论文。",
-  "baseline_method": "DREAMPlace"
+  "baseline_method": "DREAMPlace",
+  "links": {
+   "arxiv": "2608.13790",
+   "doi": "10.1145/3831252.3834172",
+   "code": "https://github.com/ValleyC/PPAPlace"
+  }
  },
  "extraction": {
   "tool": "pdftotext -layout (人工核对)",

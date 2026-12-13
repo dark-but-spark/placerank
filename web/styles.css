@@ -740,3 +740,13 @@ details.acc .acc-body { padding: 2px 11px 12px; }
 
 /* 公开站点（GitHub Pages）：只含论文数据 */
 .pub-note { margin-top: 6px; font-size: 10px; color: var(--rwl); }
+
+/* 论文外链 */
+.paper-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.plink {
+  font-family: var(--mono); font-size: 10px; padding: 1px 7px; border-radius: 6px;
+  border: 1px solid rgba(94,200,255,.35); color: var(--rwl); text-decoration: none;
+  background: rgba(94,200,255,.07);
+}
+.plink:hover { background: rgba(94,200,255,.16); }
+.plink.dim { border-color: var(--line); color: var(--faint); background: transparent; }

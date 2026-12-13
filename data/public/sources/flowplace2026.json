@@ -6,7 +6,11 @@
   "year": 2026,
   "citation": "FlowPlace, DAC 2026",
   "note": "rWL 按原文记 1e6 um（= m）；rO-H/rO-V 在原文叫 rO-H/rO-V，本库统一成 rOverflowH/rOverflowV。",
-  "baseline_method": "DREAMPlace"
+  "baseline_method": "DREAMPlace",
+  "links": {
+   "arxiv": "2604.23658",
+   "doi": "10.1145/3770743.3804343"
+  }
  },
  "extraction": {
   "tool": "pdftotext -table (xpdf 4.06)",

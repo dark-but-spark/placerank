@@ -31,6 +31,7 @@ placerank show "20261128_opening_strategies"
 | `papers` | 公开论文库：`list` / `check` / `collect`（幂等 + 冲突报错） |
 | `site` | 导出**只含论文数据**的静态站点（GitHub Pages 用） |
 | `metric` / `bench` | 指标、基准电路注册表（加维度/加电路不改代码） |
+| `audit` | 数据连接体检：断裂引用、基线缺口、外链覆盖、论文覆盖矩阵 |
 | `build` / `check` / `state` / `serve` | 重建、体检、看状态、起站点 |
 
 skill：`skills/placerank-add-data/SKILL.md`（已装到 `~/.pi/agent/skills/`），
@@ -51,6 +52,17 @@ python -m http.server -d dist 8781
 `public_only=true`：只保留 `source=paper` 的臂与实验，基线只取论文里的 DREAMPlace 值，
 内部 run、注释、基线、逐 seed 全部不导出。GitHub Actions（`.github/workflows/pages.yml`）
 在 push 到 `main` 时自动构建并部署，构建后还会断言“没有任何非 paper 臂”。
+
+---
+
+## 数据模型
+
+实体、连接约束、存储分层与云端快照设计见 [`docs/data-model.md`](docs/data-model.md)。
+
+```bash
+placerank audit           # 规模 + 连接完整性 + 基线缺口 + 外链覆盖 + 覆盖矩阵
+placerank audit --json    # 给脚本/CI 用（有断裂引用时退出码 1）
+```
 
 ---
 

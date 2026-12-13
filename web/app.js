@@ -628,6 +628,25 @@
         ${anyCompressed ? "部分设计有离群值，条长改用 √ 缩放；" : ""}条长按同一设计内的相对值画，Δ% 相对该论文的 ${esc(baseMethod)}</div>`;
   }
 
+  const LINK_LABEL = { arxiv: "arXiv", doi: "DOI", code: "代码", openreview: "OpenReview",
+                       pdf: "PDF", url: "链接", venue_url: "官网" };
+
+  function paperLinkChips(paper) {
+    const l = (paper && paper.links) || {};
+    const out = [];
+    if (l.arxiv) out.push(`<a class="plink" target="_blank" rel="noopener"
+      href="https://arxiv.org/abs/${esc(l.arxiv)}">arXiv:${esc(l.arxiv)}</a>`);
+    if (l.doi) out.push(`<a class="plink" target="_blank" rel="noopener"
+      href="https://doi.org/${esc(l.doi)}">DOI</a>`);
+    ["code", "openreview", "pdf", "url", "venue_url"].forEach(k => {
+      if (l[k] && /^https?:/.test(l[k])) {
+        out.push(`<a class="plink" target="_blank" rel="noopener" href="${esc(l[k])}">${LINK_LABEL[k]}</a>`);
+      }
+    });
+    if (!out.length) out.push('<span class="plink dim">发布链接待补</span>');
+    return out.join("");
+  }
+
   function renderPapersBoard() {
     const board = $("#board");
     const info = paperState();
@@ -662,6 +681,7 @@
         <div class="paper-tabs">${tabs}</div>
         <div class="paper-meta">
           <div>${esc(paper.citation || "")}</div>
+          <div class="paper-links">${paperLinkChips(paper)}</div>
           <div class="pm-sub">抽取：${esc(ex.tool || "—")} · ${esc(ex.date || "")}${ex.verified ? ` · 复核：${esc(ex.verified)}` : ""}</div>
           ${paper.note ? `<div class="pm-note">${esc(paper.note)}</div>` : ""}
         </div>
@@ -1212,6 +1232,7 @@
       <div class="section">
         <h3>出处</h3>
         <div class="prose"><p>${esc(arm.paper_citation || "")}</p>
+          <p class="paper-links">${paperLinkChips((DATA.papers && (DATA.papers.papers || []).find(p => p.id === arm.paper)) || {})}</p>
           <p class="mut">${esc(arm.paper_table || "")}${arm.paper_page ? ` · p.${arm.paper_page}` : ""} · 公开数据 <code>data/paper_results/</code></p></div>
         <button class="mini" data-openpapers>打开公开数据视图</button>
       </div>

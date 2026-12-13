@@ -1,6 +1,6 @@
 {
  "schema": "paper_results/1.1",
- "generated_at": "2026-12-13 19:55:04",
+ "generated_at": "2026-12-13 19:59:20",
  "note": "公开的论文结果数据库：一格一个值，带单位、表号与来源工具。rWL 与 GP-HPWL 不是同一口径，不要混排比较。同一 paper 可以有多个 source 文件，按 (method,benchmark,metric) 去重；取值冲突会直接报错。",
  "papers": [
   {
@@ -10,8 +10,11 @@
    "year": 2026,
    "url": "https://openreview.net/",
    "citation": "Chen et al., EXPlace, ICLR 2026",
-   "note": "本项目所扩展的原始框架；fixed + step 权重配置即 EXPlace 原论文设定。",
+   "note": "本项目所扩展的原始框架；fixed + step 权重配置即 EXPlace 原论文设定。 本地有 PDF；正文未见 arXiv/DOI（ICLR 2026），发布链接待补。",
    "baseline_method": "DREAMPlace",
+   "links": {
+    "venue_url": null
+   },
    "source_files": [
     "sources/explace2026.json",
     "sources/explace2026_table3_openroad.json"
@@ -59,6 +62,10 @@
    "citation": "FlowPlace, DAC 2026",
    "note": "rWL 按原文记 1e6 um（= m）；rO-H/rO-V 在原文叫 rO-H/rO-V，本库统一成 rOverflowH/rOverflowV。",
    "baseline_method": "DREAMPlace",
+   "links": {
+    "arxiv": "2604.23658",
+    "doi": "10.1145/3770743.3804343"
+   },
    "source_files": [
     "sources/flowplace2026.json"
    ],
@@ -96,6 +103,11 @@
    "citation": "Ruogu Chen and Jie Han, PPAPlace, ICCAD 2026",
    "note": "只在 superblue16/18 上给了最终时序；基线数字来自 LaMPlace 论文。",
    "baseline_method": "DREAMPlace",
+   "links": {
+    "arxiv": "2608.13790",
+    "doi": "10.1145/3831252.3834172",
+    "code": "https://github.com/ValleyC/PPAPlace"
+   },
    "source_files": [
     "sources/ppaplace2026.json"
    ],

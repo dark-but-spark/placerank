@@ -137,6 +137,24 @@ def collect():
             a, b = paper.get(k), doc["paper"].get(k)
             if a and b and a != b:
                 conflict(f"paper {pid}: {k} 不一致（{src} 与已有来源）：{a!r} != {b!r}")
+        # links（arxiv / doi / code / openreview）按 key 合并；冲突报错
+        links = paper.setdefault("links", {})
+        for k, v in (doc["paper"].get("links") or {}).items():
+            if v is None:
+                links.setdefault(k, None)
+                continue
+            if not isinstance(v, str) or not v.strip():
+                conflict(f"paper {pid}: links.{k} 必须是非空字符串")
+                continue
+            if k in ("doi", "arxiv") and "://" in v:
+                conflict(f"paper {pid}: links.{k} 不要写完整 URL，只写编号（{v}）")
+                continue
+            if k in ("code", "url", "openreview", "pdf", "venue_url") and not v.startswith("http"):
+                conflict(f"paper {pid}: links.{k} 需要完整 URL（{v}）")
+                continue
+            if links.get(k) and links[k] != v:
+                conflict(f"paper {pid}: links.{k} 不一致：{links[k]!r} != {v!r}（{src}）")
+            links[k] = v
         ex = dict(doc.get("extraction") or {})
         if ex:
             ex["file"] = path.name

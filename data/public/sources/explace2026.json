@@ -6,8 +6,11 @@
   "year": 2026,
   "url": "https://openreview.net/",
   "citation": "Chen et al., EXPlace, ICLR 2026",
-  "note": "本项目所扩展的原始框架；fixed + step 权重配置即 EXPlace 原论文设定。",
-  "baseline_method": "DREAMPlace"
+  "note": "本项目所扩展的原始框架；fixed + step 权重配置即 EXPlace 原论文设定。 本地有 PDF；正文未见 arXiv/DOI（ICLR 2026），发布链接待补。",
+  "baseline_method": "DREAMPlace",
+  "links": {
+   "venue_url": null
+  }
  },
  "extraction": {
   "tool": "pdftotext -table (xpdf 4.06)",
