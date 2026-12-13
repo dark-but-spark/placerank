@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "note": "复制成 meta_overlay.json 后按自己的数据填。title/question/tags/refs 都是可选；baseline 的 exp/key 指向 experiment_records/ 或 data/batches/ 里的批次。"
+  },
+  "benchmarks": {
+    "superblue18": {
+      "label": "superblue18",
+      "order": 0,
+      "noise_sd": 1.0,
+      "note": "示例：把 baseline.exp/key 指向你自己的 fixed 权重批次",
+      "baseline": {
+        "exp": "<你的批次目录名>",
+        "key": "fixed_global",
+        "label": "fixed 权重（EXPlace 原设定）",
+        "source": "说明这行数字的出处"
+      }
+    }
+  },
+  "refs": {
+    "explace": { "title": "EXPlace, ICLR 2026", "note": "原论文的 4-mask 权重设定" }
+  },
+  "batches": {
+    "<你的批次目录名>": {
+      "title": "批次标题",
+      "question": "这一批要回答什么",
+      "tags": ["示例"],
+      "refs": ["explace"],
+      "arm_labels": { "<bench>|<key>": "臂的显示名" },
+      "modes": { "<bench>|<key>": "adaptive" },
+      "control": { "default": "<exp>|<key>" },
+      "note": "⚠ 只跑 1 seed，描述性"
+    }
+  },
+  "ledger_arms": [
+    {
+      "ledger": "R1",
+      "bench": "superblue18",
+      "id": "arm-id",
+      "label": "账本里的臂",
+      "mode": "adaptive",
+      "n": 3,
+      "seeds": [100.0, 101.5, 99.2],
+      "evals": 15
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "20261210_example",
+  "title": "示例批次（手写数字）",
+  "question": "这一批要回答什么？",
+  "tags": ["示例"],
+  "arms": [
+    {
+      "bench": "superblue18",
+      "key": "op_u25",
+      "label": "uniform @25（B 臂）",
+      "mode": "uniform",
+      "seeds": [500.0, 505.0],
+      "seed_ids": [3, 7],
+      "evals": 17
+    }
+  ]
+}

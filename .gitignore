@@ -1,0 +1,32 @@
+# 生成物：随时可由 build_data.py 重建
+web/data/
+data/cache/
+_preview.*
+
+# Python
+__pycache__/
+*.py[cod]
+
+# 编辑器 / 临时
+.vscode/
+.idea/
+*.tmp
+.tmp-*.json
+
+# Python 打包
+*.egg-info/
+build/
+dist/
+
+# 私有数据 / 本地状态：可发布仓库里不带这些
+meta_overlay.json
+data/notes.json
+data/baselines.json
+data/batches/*
+!data/batches/README.md
+!data/batches/.gitkeep
+data/additions/*
+!data/additions/example.json
+!data/additions/.gitkeep
+data/public/
+README.reference.md

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlaceRank · 芯片布局方案排行榜</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1016'/%3E%3Cpath d='M7 23 L13 11 L19 20 L25 8' stroke='%2338d6c4' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell" id="shell">
+
+  <!-- ───────────────────────── left rail ───────────────────────── -->
+  <aside class="rail">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M5 24 L12 9 L18 21 L27 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">PlaceRank</div>
+        <div class="brand-sub">芯片布局 · 方案排行榜</div>
+      </div>
+    </div>
+
+    <div class="rail-block">
+      <div class="rail-title">电路<span class="rail-hint">按 superblue</span></div>
+      <nav class="circuit-list" id="circuitList"></nav>
+    </div>
+
+    <div class="rail-block">
+      <div class="rail-title">指标<span class="rail-hint">越低越好</span></div>
+      <div class="metric-tabs" id="metricTabs">
+        <button data-metric="hpwl" class="mt hpwl"><span class="mt-k">HPWL</span><span class="mt-v" id="mtHpwl">—</span></button>
+        <button data-metric="tns" class="mt tns"><span class="mt-k">TNS</span><span class="mt-v" id="mtTns">—</span></button>
+        <button data-metric="wns" class="mt wns"><span class="mt-k">WNS</span><span class="mt-v" id="mtWns">—</span></button>
+      </div>
+      <div class="rail-sub">布局后物理指标（论文口径）</div>
+      <div class="paper-metrics" id="paperMetrics"></div>
+      <div class="metric-desc" id="metricDesc"></div>
+    </div>
+
+    <div class="rail-block">
+      <div class="rail-title">基线<span class="rail-hint">行内 ⌖ 可改</span></div>
+      <div class="baseline-list" id="baselineList"></div>
+    </div>
+
+    <div class="rail-block">
+      <div class="rail-title">视图</div>
+      <label class="switch"><input type="checkbox" id="incLedger" checked><span>显示账本补充臂</span></label>
+      <label class="switch"><input type="checkbox" id="incOld" checked><span>显示旧 pipeline 批次</span></label>
+      <label class="switch"><input type="checkbox" id="hlRelated" checked><span>点击后高亮同批消融臂</span></label>
+      <label class="switch"><input type="checkbox" id="incPapers" checked><span>显示论文方法（公开）</span></label>
+      <button class="ghost-btn" id="openLedger">账本 LEDGER 条目<span id="ledgerCount"></span></button>
+      <button class="ghost-btn" id="openPapers">公开数据 · 论文<span id="paperCount"></span></button>
+      <button class="ghost-btn" id="rebuildBtn" title="重新扫描 experiment_records 与 LEDGER">重 建 数 据</button>
+    </div>
+
+    <div class="rail-foot" id="railFoot"></div>
+  </aside>
+
+  <!-- ───────────────────────── main board ───────────────────────── -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1 id="pageTitle">全部电路</h1>
+        <p id="pageSub"></p>
+      </div>
+      <div class="topbar-tools">
+        <div class="basis" id="basisTabs">
+          <button data-basis="best" class="active">best</button>
+          <button data-basis="final">final</button>
+        </div>
+        <div class="search">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13 L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="搜索臂 / 实验 / 模式" autocomplete="off">
+        </div>
+      </div>
+    </header>
+
+    <div class="legend" id="legend"></div>
+
+    <div id="board" class="board"></div>
+
+    <div id="empty" class="empty" hidden>
+      <div class="empty-mark">∅</div>
+      <p>没有匹配的结果。试试清空搜索，或在左侧切换「显示账本补充臂」。</p>
+    </div>
+
+    <footer class="main-foot">
+      <span id="footStats"></span>
+      <span class="foot-note">数字全部由 <code>build_data.py</code> 从 CSV / LEDGER 生成，禁止手写。</span>
+    </footer>
+  </main>
+
+  <!-- ───────────────────────── right detail ───────────────────────── -->
+  <aside class="detail" id="detail" aria-live="polite">
+    <div class="detail-scroll" id="detailScroll"></div>
+  </aside>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+
+<script src="data/site-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

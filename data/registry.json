@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "note": "PlaceRank 的指标/基准电路注册表。加一个指标或电路只改这里，不改代码。",
+  "metrics": [
+    {
+      "id": "hpwl",
+      "label": "HPWL",
+      "short": "HPWL",
+      "unit": "fp",
+      "direction": "min",
+      "source": "DREAMPlace（全局布局 GP-HPWL，原始 fp）",
+      "kinds": [
+        "internal"
+      ],
+      "columns": {
+        "wide": "best_gp_hpwl",
+        "wide_final": "final_gp_hpwl"
+      },
+      "color": "hpwl",
+      "desc": "mean best GP-HPWL，越低越好（单位 M 显示）。",
+      "primary": true
+    },
+    {
+      "id": "tns",
+      "label": "TNS",
+      "short": "TNS",
+      "unit": "ns",
+      "direction": "max",
+      "source": "OpenTimer / OpenROAD STA（ns）",
+      "kinds": [
+        "internal",
+        "paper"
+      ],
+      "paper_id": "TNS",
+      "columns": {
+        "wide": "best_tns",
+        "wide_final": "final_tns"
+      },
+      "color": "tns",
+      "desc": "total negative slack，越接近 0 越好；文献臂已归一到 ns。",
+      "primary": true
+    },
+    {
+      "id": "wns",
+      "label": "WNS",
+      "short": "WNS",
+      "unit": "ns",
+      "direction": "max",
+      "source": "OpenTimer / OpenROAD STA（ns）",
+      "kinds": [
+        "internal",
+        "paper"
+      ],
+      "paper_id": "WNS",
+      "columns": {
+        "wide": "best_wns",
+        "wide_final": "final_wns"
+      },
+      "color": "wns",
+      "desc": "worst negative slack，越接近 0 越好；文献臂已归一到 ns。",
+      "primary": true
+    },
+    {
+      "id": "rwl",
+      "label": "rWL",
+      "short": "rWL",
+      "unit": "m",
+      "direction": "min",
+      "source": "OpenROAD global router（routed wirelength，m）",
+      "kinds": [
+        "paper"
+      ],
+      "paper_id": "rWL",
+      "color": "rwl",
+      "desc": "布线后线长（归一到 m，越低越好）。",
+      "primary": false
+    },
+    {
+      "id": "roverflowh",
+      "label": "rOverflowH",
+      "short": "rOvH",
+      "unit": "%",
+      "direction": "min",
+      "source": "OpenROAD global router（%）",
+      "kinds": [
+        "paper"
+      ],
+      "paper_id": "rOverflowH",
+      "color": "rovf",
+      "desc": "水平方向布线溢出率（%，越低越好）。",
+      "primary": false
+    },
+    {
+      "id": "roverflowv",
+      "label": "rOverflowV",
+      "short": "rOvV",
+      "unit": "%",
+      "direction": "min",
+      "source": "OpenROAD global router（%）",
+      "kinds": [
+        "paper"
+      ],
+      "paper_id": "rOverflowV",
+      "color": "rovf",
+      "desc": "垂直方向布线溢出率（%，越低越好）。",
+      "primary": false
+    },
+    {
+      "id": "nvp",
+      "label": "NVP",
+      "short": "NVP",
+      "unit": "1e3",
+      "direction": "min",
+      "source": "OpenROAD global router（×1e3）",
+      "kinds": [
+        "paper"
+      ],
+      "paper_id": "NVP",
+      "color": "nvp",
+      "desc": "number of violated pins（×1e3，越低越好）。",
+      "primary": false
+    },
+    {
+      "id": "drc",
+      "label": "DRC",
+      "short": "DRC",
+      "unit": "count",
+      "direction": "min",
+      "source": "OpenROAD detailed routing（违例计数）",
+      "kinds": [
+        "paper"
+      ],
+      "paper_id": "DRC",
+      "color": "drc",
+      "desc": "DRC 违例数（越低越好）。",
+      "primary": false
+    },
+    {
+      "id": "power",
+      "label": "Power",
+      "short": "Power",
+      "unit": "W",
+      "direction": "min",
+      "source": "OpenROAD（W）",
+      "kinds": [
+        "paper"
+      ],
+      "paper_id": "Power",
+      "color": "power",
+      "desc": "功耗（W，越低越好）。",
+      "primary": false
+    },
+    {
+      "id": "cellarea",
+      "label": "CellArea",
+      "short": "Area",
+      "unit": "1e4 um2",
+      "direction": "min",
+      "source": "OpenROAD（×1e4 µm²）",
+      "kinds": [
+        "paper"
+      ],
+      "paper_id": "CellArea",
+      "color": "area",
+      "desc": "单元面积（×1e4 µm²，越低越好）。",
+      "primary": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "superblue18",
+      "label": "superblue18",
+      "family": "ICCAD 2015",
+      "order": 0
+    },
+    {
+      "id": "superblue1",
+      "label": "superblue1",
+      "family": "ICCAD 2015",
+      "order": 1
+    },
+    {
+      "id": "superblue3",
+      "label": "superblue3",
+      "family": "ICCAD 2015",
+      "order": 2
+    },
+    {
+      "id": "superblue4",
+      "label": "superblue4",
+      "family": "ICCAD 2015",
+      "order": 3
+    },
+    {
+      "id": "superblue5",
+      "label": "superblue5",
+      "family": "ICCAD 2015",
+      "order": 4
+    },
+    {
+      "id": "superblue7",
+      "label": "superblue7",
+      "family": "ICCAD 2015",
+      "order": 5
+    },
+    {
+      "id": "superblue10",
+      "label": "superblue10",
+      "family": "ICCAD 2015",
+      "order": 6
+    },
+    {
+      "id": "superblue16",
+      "label": "superblue16",
+      "family": "ICCAD 2015",
+      "order": 7
+    },
+    {
+      "id": "ariane133",
+      "label": "ariane133",
+      "family": "OpenROAD",
+      "order": 20
+    },
+    {
+      "id": "ariane136",
+      "label": "ariane136",
+      "family": "OpenROAD",
+      "order": 21
+    },
+    {
+      "id": "bp",
+      "label": "bp",
+      "family": "OpenROAD",
+      "order": 22
+    },
+    {
+      "id": "bp_be",
+      "label": "bp_be",
+      "family": "OpenROAD",
+      "order": 23
+    },
+    {
+      "id": "bp_fe",
+      "label": "bp_fe",
+      "family": "OpenROAD",
+      "order": 24
+    },
+    {
+      "id": "swerv_wrapper",
+      "label": "swerv_wrapper",
+      "family": "OpenROAD",
+      "order": 25
+    }
+  ]
+}
