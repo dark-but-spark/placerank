@@ -118,17 +118,19 @@ def cmd_check(args) -> int:
                               capture_output=True, text=True).stdout.strip()
 
     remotes = git("remote", "-v")
-    tracked_bundle = git("ls-files", "web/data")
-    if remotes:
-        print("⚠ 本仓库配置了 remote（请确认不含私有实验数据）：")
-        for line in remotes.splitlines():
-            print("    " + line)
-        print("    data/（注释/基线）与 data/batches/（离线逐 seed）都是私有数据；"
-              "只应把 data/paper_results 那类公开库放到父仓库")
-    if tracked_bundle:
-        print("⚠ web/data/ 被 git 跟踪：这是论文+自有数据的合并产物，应该 gitignore")
+    private = [f for f in git("ls-files", "meta_overlay.json", "data/notes.json",
+                              "data/baselines.json", "data/batches", "data/additions",
+                              "web/data").splitlines()
+               if f and not f.endswith(("example.json", ".gitkeep", "README.md"))]
+    if private:
+        print("⚠ 这些私有数据被 git 跟踪了，push 前务必移出：")
+        for f in private[:10]:
+            print("    " + f)
+        print("    （meta_overlay / notes / baselines / batches / additions / web/data 都应 gitignore）")
         rc = rc or 1
-    if not remotes and not tracked_bundle:
+    elif remotes:
+        print("✓ 隐私边界：remote 上只有代码/注册表/示例，私有数据未跟踪")
+    else:
         print("✓ 隐私边界：无 remote，web/data/ 未被跟踪")
     return rc
 

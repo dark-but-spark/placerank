@@ -4,7 +4,7 @@
 
 - **给 AI 用**：`placerank` 命令行 + skill，增删改查都是稳定接口（JSON 可机读）。
 - **给人看**：本地网页，按电路一张榜，点开看思路、消融、逐 seed、出处。
-- **两套数据分开**：论文数据可公开；自己的实验数据只在本机（`.local/`，父仓库 gitignore，无 remote）。
+- **两套数据分开**：论文数据可公开；自己的实验数据只在本机（`gitignore` + 示例模板，公开仓库里没有数字）。
 - **可扩展**：加一批实验、加一篇论文、换基线、加指标/基准电路。
 
 > 字段细节与操作手册见本地长版 `README.reference.md`（含具体数字，不入库）。
@@ -49,7 +49,7 @@ data/baselines.json   私有：选定的基线（gitignore）
 web/data/             生成物：上面合并结果（⚠ 含私有数字，不要部署）
 ```
 
-- 论文数据可随父仓库发布；`.local/` 整树被父仓库 gitignore，PlaceRank 仓库也没有 remote。
+- 公开仓库（GitHub）只含代码、注册表与示例；私有文件被 gitignore，`placerank check` 会拦住被误跟踪的私有数据。
 - `web/data/site-data.json` 是**混合产物**：只在本机用，不要传到任何公网位置。
 
 ---
@@ -62,7 +62,7 @@ web/data/             生成物：上面合并结果（⚠ 含私有数字，不
 | 命令行修改/访问/查询 | ✅ | `query/show/import/arm/baseline/note/papers`，均支持 `--json` |
 | AI 可用的 skill | ✅ | 覆盖加 run、加论文、注释、基线、校验、排错 |
 | 网页查看 | ✅ | 10 个指标（3 主 + 7 文献）、详情页、论文 bar 图、点击高亮 |
-| 私有数据不上云 | ✅ | 目录级隔离；无 remote；`check` 会提示 remote 风险 |
+| 私有数据不上云 | ✅ | 私有文件 gitignore + 示例模板；`check` 检测被跟踪的私有文件 |
 | 设置 baseline | ✅ | 电路级默认 + 网页 `⌖` / CLI 覆盖；论文级 `baseline_method` |
 | 防重复写入 | ✅ | 论文库：同值幂等跳过、异值报错；批次导入：`--force` |
 | 扩充指标（论文） | ✅ | `placerank metric --add` 或改 `data/registry.json` + `units.json` |
