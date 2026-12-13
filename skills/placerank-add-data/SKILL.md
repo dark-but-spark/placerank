@@ -134,6 +134,19 @@ placerank build            # 文献臂进入板面
    该设计若没有基线值，页面显示「无基线」，不会算 Δ%。
 5. 只收表格里印出来的数；正文叙述的“提升 3.41%”不是原始值，不收。
 
+### 跨论文核对（加完必看）
+
+```bash
+placerank papers collect      # 有未确认的跨论文冲突会直接失败，并打印两边的数值 + 文件路径
+placerank conflicts           # 看所有 >5% 的差异（--json 可机读）
+```
+
+- 同一个 `(method, design, metric)` 被两篇论文报告时：≤1% 视为一致，>5% 视为口径不同。
+- 口径确实不同 → 在该论文 source 里登记原因，不用改数值：
+  `"conflict_ack": {"DREAMPlace|superblue18|WNS": "PPAPlace 用 LaMPlace 的 STA 设置"}`
+- 录错了 → 改 source 数值再 collect。
+- `--allow-conflicts` 只用于临时放行（不留记录），不要当常态。
+
 加完后页面上：左栏多出 rWL/rOvH/rOvV/NVP/DRC/Power/Area 指标 chip，文献臂带 `文献` 徽章参与排序，
 点开能看到「思路 → 同表对比 → 全部指标 → 出处」；「公开数据 · 论文」视图按设计画一组横条。
 

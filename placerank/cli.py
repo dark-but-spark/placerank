@@ -186,6 +186,10 @@ def cmd_papers(args) -> int:
         return 2
     if args.action in ("check", "collect"):
         flags = ["--check"] if args.action == "check" else []
+        if args.tol != 5.0:
+            flags += ["--tol", str(args.tol)]
+        if args.allow_conflicts:
+            flags += ["--allow-conflicts"]
         return _run([str(COLLECTOR), *flags], cwd=ROOT)
     if args.action == "list":
         p = _read(PUBLIC_PAPERS, {})
@@ -397,9 +401,18 @@ def cmd_audit(args) -> int:
         key = (r["paper"], r["benchmark"])
         coverage.setdefault(key, set()).add(r["metric"])
 
+    cross = payload.get("cross_paper") or []
+    weak = [c for c in cross if c["spread_pct"] > 5]
+    acked = [c for c in weak if c.get("ack")]
+    buckets = {"strong": 0, "ok": 0, "weak": 0}
+    for c in cross:
+        buckets[c.get("agreement", "ok")] = buckets.get(c.get("agreement", "ok"), 0) + 1
+
     if args.json:
         out = {
             "stats": payload["stats"],
+            "cross_paper": {"cells": len(cross), **buckets,
+                            "weak_acked": len(acked)},
             "registry": {"metrics": metric_ids, "internal": internal_ids,
                          "paper": paper_ids, "benchmarks": list(benches)},
             "issues": issues,
@@ -411,7 +424,8 @@ def cmd_audit(args) -> int:
             "links": link_cov,
             "coverage": {"|".join(k): sorted(v) for k, v in coverage.items()},
         }
-        print(json.dumps(out, ensure_ascii=False, indent=2))
+        print(json.dumps({"ok": not issues, "command": "audit", "data": out},
+                         ensure_ascii=False, indent=2))
         return 0 if not issues else 1
 
     st = payload["stats"]
@@ -436,6 +450,16 @@ def cmd_audit(args) -> int:
     print("== 对比连接")
     print(f"  带对照臂的实验 {len(with_ctrl)} 个 · 消融家族 {len(fam)} 个 · "
           f"挂到批次上的账本条目 {ledger_linked}")
+    print("== 跨论文核对")
+    print(f"  {len(cross)} 个格子有多篇来源：一致(≤1%) {buckets.get('strong', 0)} · "
+          f"基本一致(≤5%) {buckets.get('ok', 0)} · 差异>5% {buckets.get('weak', 0)}"
+          f"（已确认 {len(acked)}）")
+    for c in sorted(weak, key=lambda x: -x["spread_pct"])[:3]:
+        names = ", ".join(f"{v['paper']}={v['value']:.4g}" for v in c["values"])
+        print(f"    {c['method']} | {c['bench']} | {c['metric']} ±{c['spread_pct']:.1f}%  [{names}]"
+              + ("  已确认" if c.get("ack") else "  ⚠ 未确认"))
+    if weak and len(acked) < len(weak):
+        print("    → 未确认的跑 `placerank conflicts` 看来源文件与数值")
     print("== 论文覆盖（设计×指标）")
     for pid in sorted(paper_by_id):
         ds = [b for (p, b) in coverage if p == pid]
@@ -450,6 +474,49 @@ def cmd_audit(args) -> int:
         return 1
     print("== 结果：连接完整，没有断裂引用")
     return 0
+
+
+# --------------------------------------------------------------------------- #
+# 跨论文冲突：同一 (method, design, metric) 在多篇论文里差多少
+# --------------------------------------------------------------------------- #
+def cmd_conflicts(args) -> int:
+    payload = _payload()
+    cross = payload.get("cross_paper") or []
+    srcs = {p["id"]: p.get("source_files") or []
+            for p in (payload.get("papers") or {}).get("papers", [])}
+    rows = [c for c in cross if c["spread_pct"] > args.tol]
+    rows.sort(key=lambda c: -c["spread_pct"])
+    unacked = [c for c in rows if not c.get("ack")]
+    detail = [{
+        "method": c["method"], "benchmark": c["bench"], "metric": c["metric"],
+        "spread_pct": round(c["spread_pct"], 2), "n": c["n"],
+        "mean": c["mean"], "min": c["min"], "max": c["max"], "ack": c.get("ack"),
+        "values": [{**v, "source": srcs.get(v["paper"], [])} for v in c["values"]],
+    } for c in rows]
+
+    if args.json:
+        print(json.dumps({"ok": not unacked, "command": "conflicts", "tol": args.tol,
+                          "count": len(rows), "unacked": len(unacked),
+                          "conflicts": detail}, ensure_ascii=False, indent=2))
+        return 0 if not unacked else 1
+
+    print(f"# 跨论文冲突（极差 > {args.tol:g}%）：{len(rows)} 个，未确认 {len(unacked)} 个")
+    if not rows:
+        print("✓ 没有超阈值的跨论文差异")
+        return 0
+    for c in detail:
+        print()
+        print(f"{c['method']} | {c['benchmark']} | {c['metric']}"
+              f"  ±{c['spread_pct']:.1f}%（n={c['n']}，均值 {c['mean']:.6g}）")
+        for v in c["values"]:
+            where = ", ".join(v["source"]) or "（未知来源文件）"
+            print(f"    {v['paper']:<16} {v['value']:.6g}   {where}")
+        if c["ack"]:
+            print(f"    状态：已确认 — {c['ack']}")
+        else:
+            print("    状态：未确认 — 口径不同就在该论文 source 里加 conflict_ack"
+                  f"[\"{c['method']}|{c['benchmark']}|{c['metric']}\"]，否则修正数值")
+    return 0 if not unacked else 1
 
 
 # --------------------------------------------------------------------------- #
@@ -625,7 +692,10 @@ def cmd_query(args) -> int:
                 "delta_pct": None if r["delta"] is None else round(r["delta"], 3),
                 "n": r["arm"].get("n"), "evals": r["arm"].get("evals")}
                for r in rows]
-        print(json.dumps(out, ensure_ascii=False, indent=2))
+        print(json.dumps({"ok": True, "command": "query", "metric": metric,
+                          "basis": args.basis, "bench": args.bench,
+                          "source": args.source, "rows": out},
+                         ensure_ascii=False, indent=2))
         return 0
 
     print(f"# {metric} · {args.basis} · bench={args.bench} · source={args.source}"
@@ -725,7 +795,15 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("papers", help="公开论文结果库")
     p.add_argument("action", nargs="?", default="list",
                    choices=["list", "check", "collect"])
+    p.add_argument("--allow-conflicts", action="store_true",
+                   help="跨论文数值冲突时也写入（只记录）")
+    p.add_argument("--tol", type=float, default=5.0, help="冲突阈值（极差百分比）")
     p.set_defaults(func=cmd_papers)
+
+    p = sub.add_parser("conflicts", help="跨论文数值冲突（同方法/设计/指标）")
+    p.add_argument("--tol", type=float, default=5.0)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_conflicts)
 
     p = sub.add_parser("audit", help="数据连接体检（arm↔电路/指标/基线/论文）")
     p.add_argument("--json", action="store_true")

@@ -11,6 +11,14 @@
    "arxiv": "2608.13790",
    "doi": "10.1145/3831252.3834172",
    "code": "https://github.com/ValleyC/PPAPlace"
+  },
+  "conflict_ack": {
+   "DREAMPlace|superblue16|TNS": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示",
+   "DREAMPlace|superblue16|WNS": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示",
+   "DREAMPlace|superblue18|TNS": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示",
+   "DREAMPlace|superblue18|WNS": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示",
+   "LaMPlace|superblue18|TNS": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示",
+   "LaMPlace|superblue18|WNS": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示"
   }
  },
  "extraction": {

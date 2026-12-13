@@ -300,6 +300,19 @@
         ${base.user_set ? `<button class="mini" data-resetbase="${esc(b.id)}" title="恢复 meta_overlay.json 默认基线">↺</button>` : ""}
       </div>`;
     }).join("");
+    const cross = (DATA.cross_paper || []).slice()
+      .sort((a, b) => b.spread_pct - a.spread_pct).slice(0, 6);
+    $("#crossBlock").hidden = !cross.length;
+    $("#crossList").innerHTML = cross.map(c => {
+      const pid = c.values[0].paper;
+      const armId = `paper:${pid}|${c.bench}|${c.method}`;
+      return `<button class="cross-item" data-arm="${esc(armId)}" title="${esc(crossTip(c))}">
+        <span class="xi-m">${esc(c.method)}</span>
+        <span class="xi-b">${esc(c.bench)} · ${esc((METRICS[c.metric] || {}).short || c.metric)}</span>
+        <span class="xi-t ${c.agreement}">${c.n}篇 ±${c.spread_pct.toFixed(1)}%</span>
+      </button>`;
+    }).join("");
+
     $("#railFoot").innerHTML = `
       <b>${DATA.stats.experiments}</b> 个批次 · <b>${DATA.stats.arms}</b> 条臂<br>
       <b>${DATA.stats.seeds}</b> 个 (run, seed) · 生成于 ${esc(DATA.generated_at)}<br>
@@ -426,6 +439,8 @@
     const mode = MODES[arm.mode] || MODES.other;
     const delta = armDelta(arm, ctx);
     const rel = isRelated(arm);
+    const crossCell = arm.source === "paper" && arm.cross_paper
+      ? arm.cross_paper[ctx.metric] : null;
     const evals = arm.evals != null ? `ev=${Number(arm.evals).toFixed(1)}` : "ev=?";
     const wall = arm.wall ? `${(arm.wall / 3600).toFixed(1)}h` : null;
 
@@ -437,6 +452,8 @@
           <span class="dot ${mode.cls}" title="${esc(mode.label)}"></span>
           <span class="lbl" title="${esc(arm.idea || "")}">${esc(arm.label)}</span>
           ${arm.source === "paper" ? `<span class="chip pub" title="公开论文数据：${esc(arm.paper_citation || arm.paper || "")} · ${esc(arm.paper_table || "")}">文献</span>` : ""}
+          ${crossCell ? `<span class="chip ${crossCell.agreement === "weak" ? "warn" : "xsrc"}"
+            title="${esc(crossTip(crossCell))}">${crossCell.n} 篇 · ±${crossCell.spread_pct.toFixed(1)}%</span>` : ""}
           ${arm.source === "ledger" ? '<span class="chip ledger">账本</span>' : ""}
           ${(arm.partial_seeds && arm.partial_seeds.length) ? `<span class="chip warn" title="含不完整 run：seed ${arm.partial_seeds.join(", ")}">⚠ 不完整</span>` : ""}
           ${isBase ? '<span class="chip">基线</span>' : ""}
@@ -631,6 +648,32 @@
   const LINK_LABEL = { arxiv: "arXiv", doi: "DOI", code: "代码", openreview: "OpenReview",
                        pdf: "PDF", url: "链接", venue_url: "官网" };
 
+  const crossTip = c => c.values.map(v => `${v.paper}: ${fmtPaperVal(v.value)}`).join(" | ")
+    + ` | mean ${fmtPaperVal(c.mean)} | spread ${fmtPaperVal(c.max - c.min)} (${c.spread_pct.toFixed(1)}%)`
+    + (c.agreement === "weak" ? " | 口径差异大，不建议直接平均" : "");
+
+  function crossSectionHTML(arm) {
+    const cc = arm.cross_paper;
+    if (!cc || !Object.keys(cc).length) return "";
+    const rows = Object.entries(cc).map(([m, c]) => {
+      const mdef = METRICS[m] || { label: m, unit: "" };
+      const vals = c.values.map(v => `${v.paper} ${fmtPaperVal(v.value)}`).join(" · ");
+      const tag = c.ack ? `<span class="cs" title="${esc(c.ack)}">已确认</span>`
+        : c.agreement === "weak" ? '<span class="cw">口径不同</span>'
+        : c.agreement === "ok" ? '<span class="co">基本一致</span>' : '<span class="cs">一致</span>';
+      return `<tr><td>${esc(mdef.label)}</td><td class="cw-v">${esc(vals)}</td>
+        <td class="num">${fmtPaperVal(c.mean)}</td>
+        <td class="num">±${c.spread_pct.toFixed(1)}%</td><td>${tag}</td></tr>`;
+    }).join("");
+    return `<div class="section"><h3>跨论文核对 <span class="hint">同一方法同一设计，多篇论文各报了多少</span></h3>
+      <div class="tbl-wrap"><table class="tbl cross-tbl">
+        <thead><tr><th>指标</th><th>论文报告值</th><th>均值</th><th>极差</th><th>判定</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+      <div class="note" style="background:rgba(255,255,255,.02);border-color:var(--line-soft);color:var(--muted)">
+        极差 ≤1% 视为一致；>5% 通常是口径不同（post-route / 时钟约束 / 测试集），此时不要直接取平均。
+      </div></div>`;
+  }
+
   function paperLinkChips(paper) {
     const l = (paper && paper.links) || {};
     const out = [];
@@ -684,6 +727,12 @@
           <div class="paper-links">${paperLinkChips(paper)}</div>
           <div class="pm-sub">抽取：${esc(ex.tool || "—")} · ${esc(ex.date || "")}${ex.verified ? ` · 复核：${esc(ex.verified)}` : ""}</div>
           ${paper.note ? `<div class="pm-note">${esc(paper.note)}</div>` : ""}
+          ${(() => {
+            const cs = (DATA.cross_paper || []).filter(c => c.values.some(v => v.paper === paper.id));
+            if (!cs.length) return "";
+            const weak = cs.filter(c => c.agreement === "weak").length;
+            return `<div class="pm-sub">跨论文核对：${cs.length} 个格子有第二来源${weak ? `，<span class="cw">${weak} 个差异 >5%（口径不同）</span>` : "，全部 ≤5%"}</div>`;
+          })()}
         </div>
         <div class="paper-tabs">${mtabs}</div>
         ${paperBarsHTML(P, paper, state.paperMetric)}
@@ -1215,6 +1264,8 @@
         <p class="question">${esc(arm.idea || "原文摘要未给出可核实的一句话描述。")}</p>
         ${arm.idea_source ? `<div class="note">来源：${esc(arm.idea_source)}</div>` : ""}
       </div>
+
+      ${crossSectionHTML(arm)}
 
       ${ladder ? `<div class="section"><h3>同表对比 <span class="hint">${esc(arm.paper_table || "")} · Δ% 相对 ${esc(arm.paper_base_method || "DREAMPlace")}</span></h3>${ladder}</div>` : ""}
 

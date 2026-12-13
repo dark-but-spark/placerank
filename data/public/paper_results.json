@@ -1,6 +1,6 @@
 {
  "schema": "paper_results/1.1",
- "generated_at": "2026-12-13 19:59:20",
+ "generated_at": "2026-12-13 20:14:08",
  "note": "公开的论文结果数据库：一格一个值，带单位、表号与来源工具。rWL 与 GP-HPWL 不是同一口径，不要混排比较。同一 paper 可以有多个 source 文件，按 (method,benchmark,metric) 去重；取值冲突会直接报错。",
  "papers": [
   {
@@ -107,6 +107,14 @@
     "arxiv": "2608.13790",
     "doi": "10.1145/3831252.3834172",
     "code": "https://github.com/ValleyC/PPAPlace"
+   },
+   "conflict_ack": {
+    "DREAMPlace|superblue16|TNS": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示",
+    "DREAMPlace|superblue16|WNS": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示",
+    "DREAMPlace|superblue18|TNS": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示",
+    "DREAMPlace|superblue18|WNS": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示",
+    "LaMPlace|superblue18|TNS": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示",
+    "LaMPlace|superblue18|WNS": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示"
    },
    "source_files": [
     "sources/ppaplace2026.json"
@@ -9162,6 +9170,2132 @@
    "value": 2.25
   }
  ],
+ "cross_paper": [
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue1",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -373000.0,
+   "min": -373000.0,
+   "max": -373000.0,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -373000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -373000.0,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue1",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -110.99000000000001,
+   "min": -111.0,
+   "max": -110.98,
+   "spread_pct": 0.018,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -111.0,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -110.98,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue1",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 16.93,
+   "min": 16.93,
+   "max": 16.93,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 16.93,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 16.93,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue1",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 4.72,
+   "min": 4.72,
+   "max": 4.72,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 4.72,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 4.72,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue1",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 158.755,
+   "min": 158.51,
+   "max": 159.0,
+   "spread_pct": 0.309,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 159.0,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 158.51,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue10",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -410000.0,
+   "min": -410000.0,
+   "max": -409999.99999999994,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -410000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -409999.99999999994,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue10",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -240.15,
+   "min": -240.3,
+   "max": -240.0,
+   "spread_pct": 0.125,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -240.0,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -240.3,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue10",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 3.83,
+   "min": 3.83,
+   "max": 3.83,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 3.83,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 3.83,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue10",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 2.1,
+   "min": 2.1,
+   "max": 2.1,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 2.1,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 2.1,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue10",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 243.935,
+   "min": 243.87,
+   "max": 244.0,
+   "spread_pct": 0.053,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 244.0,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 243.87,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue16",
+   "metric": "TNS",
+   "n": 3,
+   "mean": -190870.0,
+   "min": -210000.0,
+   "max": -152610.0,
+   "spread_pct": 30.068,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -210000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -210000.0,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    },
+    {
+     "paper": "ppaplace2026",
+     "value": -152610.0,
+     "unit": "1e5 ps",
+     "source": "sources/ppaplace2026.json"
+    }
+   ],
+   "ack": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue16",
+   "metric": "WNS",
+   "n": 3,
+   "mean": -79.34333333333333,
+   "min": -107.05,
+   "max": -65.48,
+   "spread_pct": 52.393,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -65.5,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -65.48,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    },
+    {
+     "paper": "ppaplace2026",
+     "value": -107.05,
+     "unit": "1e3 ps",
+     "source": "sources/ppaplace2026.json"
+    }
+   ],
+   "ack": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue16",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 16.37,
+   "min": 16.37,
+   "max": 16.37,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 16.37,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 16.37,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue16",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 1.93,
+   "min": 1.93,
+   "max": 1.93,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 1.93,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 1.93,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue16",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 136.025,
+   "min": 136.0,
+   "max": 136.05,
+   "spread_pct": 0.037,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 136.0,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 136.05,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue18",
+   "metric": "TNS",
+   "n": 3,
+   "mean": -36975.666666666664,
+   "min": -75127.0,
+   "max": -17800.0,
+   "spread_pct": 155.04,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -17800.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -18000.0,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    },
+    {
+     "paper": "ppaplace2026",
+     "value": -75127.0,
+     "unit": "1e5 ps",
+     "source": "sources/ppaplace2026.json"
+    }
+   ],
+   "ack": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue18",
+   "metric": "WNS",
+   "n": 3,
+   "mean": -49.55666666666667,
+   "min": -88.11,
+   "max": -30.26,
+   "spread_pct": 116.735,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -30.3,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -30.26,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    },
+    {
+     "paper": "ppaplace2026",
+     "value": -88.11,
+     "unit": "1e3 ps",
+     "source": "sources/ppaplace2026.json"
+    }
+   ],
+   "ack": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示"
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue18",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 0.19,
+   "min": 0.19,
+   "max": 0.19,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 0.19,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 0.19,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue18",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 0.02,
+   "min": 0.02,
+   "max": 0.02,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 0.02,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 0.02,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue18",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 53.32,
+   "min": 53.3,
+   "max": 53.34,
+   "spread_pct": 0.075,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 53.3,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 53.34,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue3",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -251000.0,
+   "min": -251000.0,
+   "max": -250999.99999999997,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -251000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -250999.99999999997,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue3",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -107.975,
+   "min": -108.0,
+   "max": -107.95,
+   "spread_pct": 0.046,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -108.0,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -107.95,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue3",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 15.05,
+   "min": 15.05,
+   "max": 15.05,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 15.05,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 15.05,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue3",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 7.4,
+   "min": 7.4,
+   "max": 7.4,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 7.4,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 7.4,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue3",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 199.2,
+   "min": 199.0,
+   "max": 199.4,
+   "spread_pct": 0.201,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 199.0,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 199.4,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue4",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -218000.0,
+   "min": -218000.00000000003,
+   "max": -218000.0,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -218000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -218000.00000000003,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue4",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -106.19,
+   "min": -106.38,
+   "max": -106.0,
+   "spread_pct": 0.358,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -106.0,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -106.38,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue4",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 18.74,
+   "min": 18.74,
+   "max": 18.74,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 18.74,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 18.74,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue4",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 11.6,
+   "min": 11.6,
+   "max": 11.6,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 11.6,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 11.6,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue4",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 139.85500000000002,
+   "min": 139.71,
+   "max": 140.0,
+   "spread_pct": 0.207,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 140.0,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 139.71,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue5",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -174000.0,
+   "min": -174000.0,
+   "max": -174000.0,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -174000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -174000.0,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue5",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -71.71000000000001,
+   "min": -71.72,
+   "max": -71.7,
+   "spread_pct": 0.028,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -71.7,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -71.72,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue5",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 5.67,
+   "min": 5.67,
+   "max": 5.67,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 5.67,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 5.67,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue5",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 2.18,
+   "min": 2.18,
+   "max": 2.18,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 2.18,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 2.18,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue5",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 167.14499999999998,
+   "min": 167.0,
+   "max": 167.29,
+   "spread_pct": 0.174,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 167.0,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 167.29,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue7",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -137000.0,
+   "min": -137000.0,
+   "max": -137000.0,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -137000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -137000.0,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue7",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -59.59,
+   "min": -59.6,
+   "max": -59.58,
+   "spread_pct": 0.034,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -59.6,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -59.58,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue7",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 6.93,
+   "min": 6.93,
+   "max": 6.93,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 6.93,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 6.93,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue7",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 5.24,
+   "min": 5.24,
+   "max": 5.24,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 5.24,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 5.24,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "DREAMPlace",
+   "benchmark": "superblue7",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 219.935,
+   "min": 219.87,
+   "max": 220.0,
+   "spread_pct": 0.059,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 220.0,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 219.87,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue16",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -152236.5,
+   "min": -153000.0,
+   "max": -151473.0,
+   "spread_pct": 1.003,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -153000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "ppaplace2026",
+     "value": -151473.0,
+     "unit": "1e5 ps",
+     "source": "sources/ppaplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue16",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -37.035,
+   "min": -37.2,
+   "max": -36.87,
+   "spread_pct": 0.891,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -37.2,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "ppaplace2026",
+     "value": -36.87,
+     "unit": "1e3 ps",
+     "source": "sources/ppaplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue18",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -39345.5,
+   "min": -42691.0,
+   "max": -36000.0,
+   "spread_pct": 17.006,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -36000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "ppaplace2026",
+     "value": -42691.0,
+     "unit": "1e5 ps",
+     "source": "sources/ppaplace2026.json"
+    }
+   ],
+   "ack": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示"
+  },
+  {
+   "method": "LaMPlace",
+   "benchmark": "superblue18",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -48.265,
+   "min": -66.93,
+   "max": -29.6,
+   "spread_pct": 77.344,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -29.6,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "ppaplace2026",
+     "value": -66.93,
+     "unit": "1e3 ps",
+     "source": "sources/ppaplace2026.json"
+    }
+   ],
+   "ack": "PPAPlace 的基线取自 LaMPlace 论文的 STA 设置（10^3 ps / 10^5 ps），与 EXPlace/FlowPlace 的测量流程不同，不合并、只并列展示"
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue1",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -315000.0,
+   "min": -315000.0,
+   "max": -315000.0,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -315000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -315000.0,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue1",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -77.38,
+   "min": -77.4,
+   "max": -77.36,
+   "spread_pct": 0.052,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -77.4,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -77.36,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue1",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 4.61,
+   "min": 4.61,
+   "max": 4.61,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 4.61,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 4.61,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue1",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 0.39,
+   "min": 0.39,
+   "max": 0.39,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 0.39,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 0.39,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue1",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 139.2,
+   "min": 139.0,
+   "max": 139.4,
+   "spread_pct": 0.287,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 139.0,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 139.4,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue10",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -352000.0,
+   "min": -352000.0,
+   "max": -352000.0,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -352000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -352000.0,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue10",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -67.8,
+   "min": -67.8,
+   "max": -67.8,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -67.8,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -67.8,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue10",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 0.64,
+   "min": 0.64,
+   "max": 0.64,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 0.64,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 0.64,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue10",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 0.05,
+   "min": 0.05,
+   "max": 0.05,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 0.05,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 0.05,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue10",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 212.07,
+   "min": 212.0,
+   "max": 212.14,
+   "spread_pct": 0.066,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 212.0,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 212.14,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue16",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -255000.0,
+   "min": -255000.0,
+   "max": -254999.99999999997,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -255000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -254999.99999999997,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue16",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -50.22,
+   "min": -50.24,
+   "max": -50.2,
+   "spread_pct": 0.08,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -50.2,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -50.24,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue16",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 8.82,
+   "min": 8.82,
+   "max": 8.82,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 8.82,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 8.82,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue16",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 0.16,
+   "min": 0.16,
+   "max": 0.16,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 0.16,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 0.16,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue16",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 115.2,
+   "min": 115.0,
+   "max": 115.4,
+   "spread_pct": 0.347,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 115.0,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 115.4,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue18",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -104000.0,
+   "min": -104000.0,
+   "max": -104000.0,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -104000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -104000.0,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue18",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -35.28,
+   "min": -35.3,
+   "max": -35.26,
+   "spread_pct": 0.113,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -35.3,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -35.26,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue18",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 0.7,
+   "min": 0.7,
+   "max": 0.7,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 0.7,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 0.7,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue18",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 0.14,
+   "min": 0.14,
+   "max": 0.14,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 0.14,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 0.14,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue18",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 63.795,
+   "min": 63.79,
+   "max": 63.8,
+   "spread_pct": 0.016,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 63.8,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 63.79,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue3",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -227000.0,
+   "min": -227000.0,
+   "max": -227000.0,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -227000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -227000.0,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue3",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -101.84,
+   "min": -102.0,
+   "max": -101.68,
+   "spread_pct": 0.314,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -102.0,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -101.68,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue3",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 8.91,
+   "min": 8.91,
+   "max": 8.91,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 8.91,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 8.91,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue3",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 0.66,
+   "min": 0.66,
+   "max": 0.66,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 0.66,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 0.66,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue3",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 175.08499999999998,
+   "min": 175.0,
+   "max": 175.17,
+   "spread_pct": 0.097,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 175.0,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 175.17,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue4",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -169000.0,
+   "min": -169000.0,
+   "max": -169000.0,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -169000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -169000.0,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue4",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -71.915,
+   "min": -71.93,
+   "max": -71.9,
+   "spread_pct": 0.042,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -71.9,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -71.93,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue4",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 12.0,
+   "min": 12.0,
+   "max": 12.0,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 12.0,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 12.0,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue4",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 0.52,
+   "min": 0.52,
+   "max": 0.52,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 0.52,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 0.52,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue4",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 104.91499999999999,
+   "min": 104.83,
+   "max": 105.0,
+   "spread_pct": 0.162,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 105.0,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 104.83,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue5",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -221000.0,
+   "min": -221000.0,
+   "max": -221000.0,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -221000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -221000.0,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue5",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -169.035,
+   "min": -169.07,
+   "max": -169.0,
+   "spread_pct": 0.041,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -169.0,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -169.07,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue5",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 2.74,
+   "min": 2.74,
+   "max": 2.74,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 2.74,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 2.74,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue5",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 0.18,
+   "min": 0.18,
+   "max": 0.18,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 0.18,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 0.18,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue5",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 172.245,
+   "min": 172.0,
+   "max": 172.49,
+   "spread_pct": 0.284,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 172.0,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 172.49,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue7",
+   "metric": "TNS",
+   "n": 2,
+   "mean": -244000.0,
+   "min": -244000.0,
+   "max": -244000.0,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -244000.0,
+     "unit": "1e4 ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -244000.0,
+     "unit": "1e5 ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue7",
+   "metric": "WNS",
+   "n": 2,
+   "mean": -92.97999999999999,
+   "min": -93.0,
+   "max": -92.96,
+   "spread_pct": 0.043,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": -93.0,
+     "unit": "ns",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": -92.96,
+     "unit": "ns",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue7",
+   "metric": "rOverflowH",
+   "n": 2,
+   "mean": 2.41,
+   "min": 2.41,
+   "max": 2.41,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 2.41,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 2.41,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue7",
+   "metric": "rOverflowV",
+   "n": 2,
+   "mean": 0.56,
+   "min": 0.56,
+   "max": 0.56,
+   "spread_pct": 0.0,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 0.56,
+     "unit": "%",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 0.56,
+     "unit": "%",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "method": "MaskPlace",
+   "benchmark": "superblue7",
+   "metric": "rWL",
+   "n": 2,
+   "mean": 213.99,
+   "min": 213.98,
+   "max": 214.0,
+   "spread_pct": 0.009,
+   "values": [
+    {
+     "paper": "explace2026",
+     "value": 214.0,
+     "unit": "m",
+     "source": "sources/explace2026.json"
+    },
+    {
+     "paper": "flowplace2026",
+     "value": 213.98,
+     "unit": "1e6 um",
+     "source": "sources/flowplace2026.json"
+    }
+   ],
+   "ack": null
+  }
+ ],
  "stats": {
   "papers": 3,
   "results": 676,
@@ -9169,6 +11303,9 @@
   "benchmarks": 14,
   "metrics": 9,
   "methods": 12,
-  "duplicates_skipped": 0
+  "duplicates_skipped": 0,
+  "cross_paper": 84,
+  "cross_paper_conflicts": 0,
+  "cross_paper_ack": 6
  }
 }

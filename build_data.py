@@ -748,6 +748,49 @@ def build_paper_arms(papers: dict, registry: dict):
 
 
 # --------------------------------------------------------------------------- #
+# 跨论文一致性：同一个 (method, design, metric) 被多篇论文报告时的浮动
+# --------------------------------------------------------------------------- #
+def build_cross_paper(arms, upstream=None):
+    """返回 (cells, by_arm)。
+
+    cells: [{"method","bench","metric","n","mean","min","max","spread_pct","values"}]
+    by_arm: {arm_id: {metric: cell}}  供前端在行内/详情里标注
+    """
+    cells = {}
+    for a in arms:
+        if a.get("source") != "paper":
+            continue
+        for mid, v in (a.get("best") or {}).items():
+            if v is None:
+                continue
+            cells.setdefault((a["key"], a["bench"], mid), []).append((a["paper"], v))
+    ack_idx = {}
+    for c in (upstream or []):
+        ack_idx[(c.get("method"), c.get("benchmark"), c.get("metric"))] = c.get("ack")
+    out, by_arm = [], {}
+    for (method, bench, mid), vals in sorted(cells.items()):
+        if len({p for p, _ in vals}) < 2:
+            continue
+        xs = [v for _, v in vals]
+        mean = sum(xs) / len(xs)
+        lo, hi = min(xs), max(xs)
+        spread = (hi - lo) / abs(mean) * 100 if mean else 0.0
+        cell = {
+            "method": method, "bench": bench, "metric": mid, "n": len(vals),
+            "mean": mean, "min": lo, "max": hi, "spread_pct": spread,
+            "agreement": ("strong" if spread <= 1 else "ok" if spread <= 5 else "weak"),
+            "ack": ack_idx.get((method, bench, mid)),
+            "values": [{"paper": p, "value": v} for p, v in sorted(vals)],
+        }
+        out.append(cell)
+        for p, _ in vals:
+            # 论文臂 id 规则： paper:<pid>|<bench>|<method>
+            arm_id = f"paper:{p}|{bench}|{method}"
+            by_arm.setdefault(arm_id, {})[mid] = cell
+    return out, by_arm
+
+
+# --------------------------------------------------------------------------- #
 # LEDGER
 # --------------------------------------------------------------------------- #
 LEDGER_HEAD_RE = re.compile(
@@ -1039,6 +1082,15 @@ def build():
     experiments.extend(paper_exps)
     arms.extend(paper_arm_list)
 
+    _pmap = paper_metric_map(registry)
+    _upstream = [{**c, "metric": _pmap.get(c.get("metric"), c.get("metric"))}
+                 for c in ((papers or {}).get("cross_paper") or [])]
+    cross_cells, cross_by_arm = build_cross_paper(arms, _upstream)
+    for a in arms:
+        cc = cross_by_arm.get(a["id"])
+        if cc:
+            a["cross_paper"] = cc
+
     # ---- benchmarks / baselines ------------------------------------------
     arm_by_id = {a["id"]: a for a in arms}
     benchmarks = []
@@ -1168,6 +1220,7 @@ def build():
                            for e in ledger_entries],
         "papers": papers,
         "registry": registry,
+        "cross_paper": cross_cells,
         "stats": {
             "experiments": len(experiments),
             "arms": len(arms),

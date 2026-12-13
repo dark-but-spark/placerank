@@ -31,6 +31,10 @@ OUT = PUB / "paper_results.json"
 UNITS = PUB / "units.json"
 SCHEMA_VERSION = "paper_results/1.1"
 
+# 跨论文冲突策略（--allow-conflicts / --tol 会覆盖）
+allow_conflicts = False
+allow_tol = 5.0
+
 
 def read_json(path: Path):
     with path.open(encoding="utf-8") as fh:
@@ -121,6 +125,7 @@ def collect():
     papers_by_id, benchmarks, metrics, methods_idx = {}, {}, {}, {}
     results, ranks = [], []
     seen, seen_rank = {}, {}
+    cells, acks = {}, {}
     dup_skipped = 0
 
     def conflict(msg):
@@ -155,6 +160,8 @@ def collect():
             if links.get(k) and links[k] != v:
                 conflict(f"paper {pid}: links.{k} 不一致：{links[k]!r} != {v!r}（{src}）")
             links[k] = v
+        for k, v in (doc["paper"].get("conflict_ack") or {}).items():
+            acks.setdefault(k, v)
         ex = dict(doc.get("extraction") or {})
         if ex:
             ex["file"] = path.name
@@ -220,6 +227,8 @@ def collect():
                    "note": r.get("note", "")}
             seen[key] = rec
             results.append(rec)
+            cells.setdefault((r["method"], r["benchmark"], r["metric"]), []).append(
+                (pid, rec["value_norm"], r["unit"], src))
 
         for r in doc.get("ranks", []):
             # average rank 是按“表”给的（Table 2 = ICCAD 8 设计，Table 3 = OpenROAD 6 设计）
@@ -235,6 +244,43 @@ def collect():
                    "metric": r["metric"], "value": r["value"]}
             seen_rank[key] = rec
             ranks.append(rec)
+
+    # ---- 跨论文核对：同一 (method, design, metric) 被多篇论文报告 ----
+    cross, conflicts = [], []
+    for (method, bench, metric), vals in sorted(cells.items()):
+        if len({p for p, *_ in vals}) < 2:
+            continue
+        xs = [v for _, v, _, _ in vals]
+        mean = sum(xs) / len(xs)
+        spread = (max(xs) - min(xs)) / abs(mean) * 100 if mean else 0.0
+        ack_key = f"{method}|{bench}|{metric}"
+        entry = {"method": method, "benchmark": bench, "metric": metric,
+                 "n": len(vals), "mean": mean, "min": min(xs), "max": max(xs),
+                 "spread_pct": round(spread, 3),
+                 "values": [{"paper": p, "value": v, "unit": u, "source": f}
+                            for p, v, u, f in sorted(vals)],
+                 "ack": acks.get(ack_key)}
+        cross.append(entry)
+        if spread > allow_tol and not entry["ack"]:
+            conflicts.append(entry)
+
+    if conflicts and not allow_conflicts:
+        print(f"✗ 有 {len(conflicts)} 个跨论文冲突（极差 > {allow_tol:g}%）", file=sys.stderr)
+        for c in conflicts:
+            print(f"  - {c['method']} | {c['benchmark']} | {c['metric']}"
+                  f"  极差 {c['spread_pct']:.1f}%", file=sys.stderr)
+            for v in c["values"]:
+                print(f"      {v['paper']}: {v['value']:.4g}（{v['unit']}）  {v['source']}",
+                      file=sys.stderr)
+            print(f"      处理：确认是口径不同就在该论文 source 里加 "
+                  f"\"conflict_ack\": {{\"{c['method']}|{c['benchmark']}|{c['metric']}\": \"原因\"}}；"
+                  f"否则修正数值", file=sys.stderr)
+        print("  临时放行：--allow-conflicts", file=sys.stderr)
+        raise SystemExit(1)
+    acked = [c for c in cross if c["spread_pct"] > allow_tol and c["ack"]]
+    for c in acked:
+        print(f"[info] 已确认的跨论文差异：{c['method']}|{c['benchmark']}|{c['metric']}"
+              f" {c['spread_pct']:.1f}%（{c['ack']}）", file=sys.stderr)
 
     if problems:
         print(f"✗ 合并后有 {len(problems)} 个问题（重复且冲突/元数据不一致），未写文件",
@@ -255,9 +301,13 @@ def collect():
         "methods": list(methods_idx.values()),
         "results": results,
         "ranks": ranks,
+        "cross_paper": cross,
         "stats": {"papers": len(papers), "results": len(results), "ranks": len(ranks),
                   "benchmarks": len(benchmarks), "metrics": len(metrics),
-                  "methods": len(methods_idx), "duplicates_skipped": dup_skipped},
+                  "methods": len(methods_idx), "duplicates_skipped": dup_skipped,
+                  "cross_paper": len(cross),
+                  "cross_paper_conflicts": len(conflicts),
+                  "cross_paper_ack": len(acked)},
     }
     return payload
 
@@ -266,9 +316,16 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="只校验，不写文件")
+    ap.add_argument("--allow-conflicts", action="store_true",
+                    help="跨论文数值冲突时也继续（仅记录）")
+    ap.add_argument("--tol", type=float, default=5.0,
+                    help="跨论文冲突阈值（极差百分比，默认 5）")
     ap.add_argument("--summary", action="store_true", help="打印每个论文的收录情况")
     args = ap.parse_args()
 
+    global allow_conflicts, allow_tol
+    allow_conflicts = args.allow_conflicts
+    allow_tol = args.tol
     payload = collect()
     if args.summary or args.check:
         st = payload["stats"]

@@ -40,7 +40,28 @@ experiments ──< arms >── benchmarks
    `placerank check` 会校验它是否存在。
 6. **全量体检**：`placerank audit` 打印规模、断裂引用、基线缺口、外链覆盖、论文覆盖矩阵。
 
-## 3. 现在怎么存
+## 3. 跨论文一致性（同名方法被多篇论文报告）
+
+`(method, benchmark, metric)` 不是唯一键——不同论文可以各自报告同一个格子。
+PlaceRank **不合并**它们，而是并列 + 计算浮动：
+
+| 极差 | 判定 | 处理 |
+|---|---|---|
+| ≤1% | 一致 | 可直接看均值 |
+| 1–5% | 基本一致 | 默认看原值，均值仅供参考 |
+| >5% | 口径不同 | 不取平均；必须在 source 里登记原因 |
+
+`placerank conflicts` 列出所有 >5% 的格子，带**来源文件**（`data/public/sources/*.json`）和数值；
+`papers collect` 遇到未登记的冲突会**直接报错并列出两边的位置**，让 agent / 人决定：
+
+- 确实口径不同 → 在该论文 source 里加
+  `"conflict_ack": {"DREAMPlace|superblue18|WNS": "为什么不同"}`；
+- 录错了 → 改数值后重新 collect。
+
+网页上：文献行显示 `N 篇 · ±x%`，侧栏有「跨来源核对」入口，文献详情有
+「跨论文核对」表（各论文原值、均值、极差、判定/已确认）。
+
+## 4. 现在怎么存
 
 ```
 公开（随仓库 / 网站发布）
@@ -60,7 +81,7 @@ experiments ──< arms >── benchmarks
 
 选文件的理由：可 diff、可 review、可手改、无需服务；数据量（几百条臂 / 几千个 seed）远未到需要数据库。
 
-## 4. 云端版本：固定数据
+## 5. 云端版本：固定数据
 
 Pages 上的数据是**只读快照**，不提供写接口：
 
@@ -72,7 +93,7 @@ Pages 上的数据是**只读快照**，不提供写接口：
 
 也就是说：**云端不存可变状态**，不存在“两个人同时写”的问题。
 
-## 5. 如果以后要上数据库
+## 6. 如果以后要上数据库
 
 读写分离，先加 SQLite（单机/CI）再考虑 Postgres（多人）：
 
@@ -94,7 +115,7 @@ baselines(bench, exp, key, label, set_at)                     -- 电路级基线
 迁移路径：现在的 JSON 就是导出格式，写一个 `placerank db import` 即可灌入；
 读路径仍然是 `build_data`（SQLite/Postgres 只替换 loader，前端不用动）。
 
-## 6. 约束清单（改数据前先看）
+## 7. 约束清单（改数据前先看）
 
 - 论文数字只能来自表格（正文里的“提升 3.41%”不收）；单位原样记录，只做 `units.json` 换算。
 - 新指标：`placerank metric --add`；新电路：`placerank bench --add`；不要改代码。

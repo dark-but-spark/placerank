@@ -31,7 +31,8 @@ placerank show "20261128_opening_strategies"
 | `papers` | 公开论文库：`list` / `check` / `collect`（幂等 + 冲突报错） |
 | `site` | 导出**只含论文数据**的静态站点（GitHub Pages 用） |
 | `metric` / `bench` | 指标、基准电路注册表（加维度/加电路不改代码） |
-| `audit` | 数据连接体检：断裂引用、基线缺口、外链覆盖、论文覆盖矩阵 |
+| `audit` | 数据连接体检：断裂引用、基线缺口、外链覆盖、论文覆盖矩阵、跨论文一致性 |
+| `conflicts` | 跨论文数值冲突：同方法/设计/指标在不同论文里的取值、极差、来源文件 |
 | `build` / `check` / `state` / `serve` | 重建、体检、看状态、起站点 |
 
 skill：`skills/placerank-add-data/SKILL.md`（已装到 `~/.pi/agent/skills/`），

@@ -750,3 +750,22 @@ details.acc .acc-body { padding: 2px 11px 12px; }
 }
 .plink:hover { background: rgba(94,200,255,.16); }
 .plink.dim { border-color: var(--line); color: var(--faint); background: transparent; }
+
+/* 跨来源核对（sidebar） */
+.cross-list { display: flex; flex-direction: column; gap: 2px; }
+.cross-item {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 6px; text-align: left;
+  padding: 4px 6px; border-radius: 7px; border: 1px solid transparent;
+  background: transparent; color: var(--text-dim); cursor: pointer; font: inherit; font-size: 10.5px;
+}
+.cross-item:hover { background: rgba(255,255,255,.03); border-color: var(--line-soft); }
+.xi-m { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.xi-b { grid-column: 1; font-size: 9.5px; color: var(--faint); }
+.xi-t { grid-row: 1; grid-column: 2; font-family: var(--mono); font-size: 9.5px; }
+.xi-t.strong { color: var(--good); }
+.xi-t.ok { color: var(--tns); }
+.xi-t.weak { color: var(--bad); }
+.chip.xsrc { border-color: rgba(94,200,255,.35); color: var(--rwl); background: rgba(94,200,255,.07); }
+.cross-tbl .cw-v { font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); }
+.cs { color: var(--good); } .co { color: var(--tns); } .cw { color: var(--bad); }
+.pm-sub .cw { color: var(--bad); }
